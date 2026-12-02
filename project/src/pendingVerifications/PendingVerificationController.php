@@ -71,6 +71,8 @@ class PendingVerificationController {
         } else {
             throw new InvalidArgumentException('Le code de vérification est invalide ou a expiré.');
         }
+
+        unset($_SESSION["email_temp"]);
     }
 
     public function revalidate(string $email): void {

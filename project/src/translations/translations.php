@@ -15,6 +15,7 @@ return [
         'Se connecter' => 'Log In',
         'S\'inscrire' => 'Register',
         'Enregistrer les modifications' => 'Save changes',
+        'Déconnexion' => 'Log out',
 
         //Pages
         'Accueil' => 'Home',
@@ -86,11 +87,6 @@ return [
         'Créer un participant' => 'Create a participant',
         'Participants' => 'Participants',
         'Participer' => 'Get Involved',
-        'Aucun participant pour le moment.' => 'No participants yet.',
-
-
-
-
-
+        'Aucun participant pour le moment.' => 'No participants yet.'
     ],
 ];

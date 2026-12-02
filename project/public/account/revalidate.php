@@ -9,8 +9,12 @@ use function App\services\verifyCsrfToken;
 use function App\services\escape;
 use function App\services\translate;
 
+/**
+ * Allow users to ask for resending a validation code by passing email address.
+ */
+
 $errors = [];
-$pageTitle = escape(translate('S\'inscrire'));
+$pageTitle = 'S\'inscrire';
 
 try {
     $pendingVerificationRequest = new PendingVerificationRequests($pdo);

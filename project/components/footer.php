@@ -8,7 +8,6 @@
 use function App\services\escape;
 use function App\services\translate;
 
-// TODO : I'm not sure if it's necessary to include the escape character as well 
 ?>
 <footer>
     <nav aria-label="Pied de page">

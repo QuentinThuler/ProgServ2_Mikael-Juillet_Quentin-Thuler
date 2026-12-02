@@ -5,15 +5,20 @@ use App\participant\ParticipantRequests;
 use App\role\RoleRequests;
 use App\user\UserRequests;
 use App\user\UserController;
+
 use function App\services\escape;
 use function App\services\translate;
 use function App\services\verifyCsrfToken;
 
+/**
+ * Show details of a user (Connected user only)
+ */
+
 $errors = [];
 $user = null;
-$pageTitle = escape(translate('Mon compte'));
+$pageTitle = 'Mon compte';
 
-if (!isset($_SESSION['user_id'])) {
+if (!$isConnected) {
     header('Location: /account/login.php');
     exit;
 }

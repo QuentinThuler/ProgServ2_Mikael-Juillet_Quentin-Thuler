@@ -9,8 +9,17 @@ use function App\services\verifyCsrfToken;
 use function App\services\escape;
 use function App\services\translate;
 
+/* 
+* Allow to validate a connection (email_temp session only)
+*/
+
 $errors = [];
-$pageTitle = escape(translate('Validation du compte'));
+$pageTitle = 'Validation du compte';
+
+if (!$_SESSION['email_temp']) {
+    header('Location: /account/revalidate.php');
+    exit;
+}
 
 try {
     $pendingVerificationRequest = new PendingVerificationRequests($pdo);

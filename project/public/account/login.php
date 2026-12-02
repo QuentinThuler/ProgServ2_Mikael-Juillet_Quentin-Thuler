@@ -12,7 +12,7 @@ use function App\services\translate;
 use function App\services\verifyCsrfToken;
 
 $errors = [];
-$pageTitle = escape(translate('Se connecter'));
+$pageTitle = 'Se connecter';
 
 try {
     $userRequests = new UserRequests($pdo);
