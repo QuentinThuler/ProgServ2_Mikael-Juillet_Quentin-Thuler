@@ -3,7 +3,7 @@
 /**
  * @var bool $isConnected Defined in src/init.php
  * @var bool $isAdmin     Defined in src/init.php
- * @var bool $language  Is used in head.php
+ * @var string $language  Is used in head.php
  */
 
 use function App\services\escape;
