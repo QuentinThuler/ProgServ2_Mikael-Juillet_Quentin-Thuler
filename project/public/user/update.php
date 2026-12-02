@@ -12,7 +12,7 @@ use function App\services\escape;
 use function App\services\translate;
 use function App\services\verifyCsrfToken;
 
-$pageTitle = escape(translate('Mise à jour du compte'));
+$pageTitle = 'Mise à jour du compte';
 
 if (!isset($_SESSION['user_id'])) {
     header('Location: /account/login.php');

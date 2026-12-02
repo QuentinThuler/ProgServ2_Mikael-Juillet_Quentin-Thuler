@@ -10,7 +10,7 @@ use function App\services\escape;
 use function App\services\translate;
 
 $errors = [];
-$pageTitle = escape(translate('Espace administrateur'));
+$pageTitle = 'Espace administrateur';
 
 // TODO : Implement a proper dashbord admin
 try {

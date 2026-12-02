@@ -11,7 +11,7 @@ $eventController = new EventController($eventRequests);
 
 $events = $eventController->upcoming();
 
-$pageTitle = escape(translate("Accueil"));
+$pageTitle = "Accueil";
 ?>
 
 <!DOCTYPE html>

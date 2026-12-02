@@ -8,7 +8,7 @@ use function App\services\escape;
 use function App\services\translate;
 use function App\services\verifyCsrfToken;
 
-$pageTitle = escape(translate('Créer un Évènement'));
+$pageTitle = 'Créer un Évènement';
 
 $eventRequests = new EventRequests($pdo);
 $eventController = new EventController($eventRequests);

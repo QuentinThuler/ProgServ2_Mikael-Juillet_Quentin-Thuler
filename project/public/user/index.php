@@ -10,7 +10,7 @@ use function App\services\escape;
 use function App\services\translate;
 
 $errors = [];
-$pageTitle = escape(translate('Liste des utilisateurs'));
+$pageTitle = 'Liste des utilisateurs';
 
 try {
     $requests = new UserRequests($pdo);

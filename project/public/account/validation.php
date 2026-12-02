@@ -10,7 +10,7 @@ use function App\services\escape;
 use function App\services\translate;
 
 $errors = [];
-$pageTitle = escape(translate('Validation du compte'));
+$pageTitle = 'Validation du compte';
 
 try {
     $pendingVerificationRequest = new PendingVerificationRequests($pdo);
