@@ -8,7 +8,17 @@ use function App\services\escape;
 use function App\services\translate;
 use function App\services\verifyCsrfToken;
 
+/* 
+* Create an event (Admin only)
+*/
+
 $pageTitle = escape(translate('Créer un Évènement'));
+$errors = [];
+
+if (!$isAdmin) {
+    header('Location: /account/login.php');
+    exit;
+}
 
 $eventRequests = new EventRequests($pdo);
 $eventController = new EventController($eventRequests);
@@ -21,7 +31,6 @@ $address = '';
 $city = '';
 $room = '';
 $date_time = '';
-$errors = [];
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 

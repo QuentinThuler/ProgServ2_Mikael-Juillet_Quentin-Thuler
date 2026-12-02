@@ -15,6 +15,7 @@ return [
         'Se connecter' => 'Log In',
         'S\'inscrire' => 'Register',
         'Enregistrer les modifications' => 'Save changes',
+        'Déconnexion' => 'Log out',
 
         //Pages
         'Accueil' => 'Home',

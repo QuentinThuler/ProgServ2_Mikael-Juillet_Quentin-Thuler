@@ -3,7 +3,7 @@
 /**
  * @var bool $isConnected Defined in src/init.php
  * @var bool $isAdmin     Defined in src/init.php
- * @var bool $language  Is used in head.php
+ * @var bool $language    Is used in head.php
  */
 
 use function App\services\escape;
@@ -20,8 +20,8 @@ $enUrl = '?' . http_build_query(array_merge($_GET, ['lang' => 'en']));
         <a href="../public/index.php"><?= escape(translate('Accueil')) ?></a>
 
         <?php if ($isConnected): ?>
-            <a href="/account/my-registrations.php"><?= escape(translate('Mes inscriptions')) ?></a>
-            <a href="/account/show.php"><?= escape(translate('Détails du profil')) ?></a>
+            <a href="/account/registrations.php"><?= escape(translate('Mes inscriptions')) ?></a>
+            <a href="/user/show.php"><?= escape(translate('Détails du profil')) ?></a>
             <a href="/account/logout.php"><?= escape(translate('Déconnexion')) ?> </a>
         <?php else: ?>
             <a href="/account/login.php"><?= escape(translate('Se connecter')) ?></a>
