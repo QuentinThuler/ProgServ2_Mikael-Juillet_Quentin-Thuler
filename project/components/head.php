@@ -1,6 +1,7 @@
 <?php
 
 use function App\services\escape;
+use function App\services\translate;
 
 /**
  * @var bool $language Defined in header.php
@@ -15,7 +16,7 @@ require_once __DIR__ . '/../src/init.php';
     <html lang="<?= $language ?>">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= isset($pageTitle) ? escape($pageTitle) . ' - Gatherly' : 'Gatherly' ?></title>
+    <title><?= isset($pageTitle) ? escape(translate($pageTitle)) . ' - Gatherly' : 'Gatherly' ?></title>
     <link rel="stylesheet" href="/css/main.css">
     <link rel="icon" type="image/svg+xml" href="/images/logo/favicon.svg">
 </head>

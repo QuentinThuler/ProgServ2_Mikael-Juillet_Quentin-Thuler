@@ -88,11 +88,13 @@ class UserController implements IVerificationHandler {
             throw new RuntimeException('Le rôle est introuvable.');
         }
 
+        if (password_get_info($password)['algo'] === null) $password = password_hash($password, PASSWORD_DEFAULT);
+
         // Create the new user
         $user = new User(
             $participant,
             $name,
-            password_hash($password, PASSWORD_DEFAULT),
+            $password,
             $role,
             $description,
             $image,
@@ -132,6 +134,11 @@ class UserController implements IVerificationHandler {
         }
 
         $this->userRequests->delete($user);
+
+        $_SESSION = [];
+        session_destroy();
+        header('Location: /index.php');
+        exit;
     }
 
     public function connect(string $email, string $password) {

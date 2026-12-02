@@ -17,11 +17,11 @@ $enUrl = '?' . http_build_query(array_merge($_GET, ['lang' => 'en']));
 
 <header>
     <nav aria-label="Principale">
-        <a href="../public/index.php"><?= escape(translate('Accueil')) ?></a>
+        <a href="/index.php"><?= escape(translate('Accueil')) ?></a>
 
         <?php if ($isConnected): ?>
             <a href="/account/my-registrations.php"><?= escape(translate('Mes inscriptions')) ?></a>
-            <a href="/account/show.php"><?= escape(translate('Détails du profil')) ?></a>
+            <a href="/user/show.php"><?= escape(translate('Détails du profil')) ?></a>
             <a href="/account/logout.php"><?= escape(translate('Déconnexion')) ?> </a>
         <?php else: ?>
             <a href="/account/login.php"><?= escape(translate('Se connecter')) ?></a>
