@@ -15,7 +15,7 @@ use function App\services\translate;
 
 $errors = [];
 $user = null;
-$pageTitle = escape(translate('Mon compte'));
+$pageTitle = 'Mon compte';
 
 if (!$isConnected) {
     header('Location: /account/login.php');

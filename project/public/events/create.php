@@ -12,7 +12,7 @@ use function App\services\verifyCsrfToken;
 * Create an event (Admin only)
 */
 
-$pageTitle = escape(translate('Créer un Évènement'));
+$pageTitle = 'Créer un Évènement';
 $errors = [];
 
 if (!$isAdmin) {

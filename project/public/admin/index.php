@@ -14,7 +14,7 @@ use function App\services\translate;
 */
 
 $errors = [];
-$pageTitle = escape(translate('Espace administrateur'));
+$pageTitle = 'Espace administrateur';
 
 if (!$isAdmin) {
     header('Location: /account/login.php');

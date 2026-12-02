@@ -15,7 +15,7 @@ use function App\services\verifyCsrfToken;
  * Update details of a user (Connected user only)
  */
 
-$pageTitle = escape(translate('Mise à jour du compte'));
+$pageTitle = 'Mise à jour du compte';
 $errors = [];
 
 if (!$isConnected) {

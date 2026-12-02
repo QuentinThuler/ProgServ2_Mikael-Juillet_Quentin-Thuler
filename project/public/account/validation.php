@@ -14,7 +14,7 @@ use function App\services\translate;
 */
 
 $errors = [];
-$pageTitle = escape(translate('Validation du compte'));
+$pageTitle = 'Validation du compte';
 
 if (!$_SESSION['email_temp']) {
     header('Location: /account/revalidate.php');

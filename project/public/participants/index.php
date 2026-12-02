@@ -13,7 +13,7 @@ use function App\services\translate;
 */
 
 $errors = [];
-$pageTitle = escape(translate('Participants'));
+$pageTitle = 'Participants';
 
 if (!$isAdmin) {
     header('Location: /account/login.php');
