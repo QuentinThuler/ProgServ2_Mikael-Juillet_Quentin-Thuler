@@ -86,11 +86,6 @@ return [
         'Créer un participant' => 'Create a participant',
         'Participants' => 'Participants',
         'Participer' => 'Get Involved',
-        'Aucun participant pour le moment.' => 'No participants yet.',
-
-
-
-
-
+        'Aucun participant pour le moment.' => 'No participants yet.'
     ],
 ];
