@@ -8,6 +8,7 @@ use App\user\UserController;
 
 use function App\services\escape;
 use function App\services\translate;
+use function App\services\verifyCsrfToken;
 
 /**
  * Show details of a user (Connected user only)
@@ -22,13 +23,13 @@ if (!$isConnected) {
     exit;
 }
 
-try {
-    $controller = new UserController(
-        new UserRequests($pdo),
-        new ParticipantRequests($pdo),
-        new RoleRequests($pdo)
-    );
+$controller = new UserController(
+    new UserRequests($pdo),
+    new ParticipantRequests($pdo),
+    new RoleRequests($pdo)
+);
 
+try {
     $user = $controller->show($_SESSION['user_id']);
 } catch (PDOException $e) {
     error_log("Database error: " . $e->getMessage());
@@ -36,6 +37,20 @@ try {
 } catch (Exception $e) {
     error_log("Unexpected error: " . $e->getMessage());
     $errors[] = "Une erreur inattendue s'est produite.";
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    try {
+        verifyCsrfToken();
+
+        $controller->delete($_SESSION['user_id']);
+    } catch (Throwable $e) {
+        error_log($e->getMessage());
+
+        $errors[] = $e instanceof InvalidArgumentException
+            ? $e->getMessage()
+            : 'Une erreur est survenue lors de la modification.';
+    }
 }
 ?>
 
@@ -109,9 +124,17 @@ try {
                 <?php endif; ?>
             </section>
 
-            <button><?= escape(translate('Se déconnecter')) ?></button>
+            <a href="/account/logout.php"><?= escape(translate('Déconnexion')) ?> </a>
 
-            <button><?= escape(translate('Effacer mes données')) ?></button>
+            <form method="POST">
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="<?= escape($_SESSION['csrf_token']) ?>">
+
+                <button type="submit"><?= escape(translate('Effacer mes données')) ?></button>
+
+            </form>
 
         <?php endif; ?>
 

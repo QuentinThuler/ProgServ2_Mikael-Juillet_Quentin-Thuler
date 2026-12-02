@@ -17,7 +17,7 @@ $enUrl = '?' . http_build_query(array_merge($_GET, ['lang' => 'en']));
 
 <header>
     <nav aria-label="Principale">
-        <a href="../public/index.php"><?= escape(translate('Accueil')) ?></a>
+        <a href="/index.php"><?= escape(translate('Accueil')) ?></a>
 
         <?php if ($isConnected): ?>
             <a href="/account/registrations.php"><?= escape(translate('Mes inscriptions')) ?></a>

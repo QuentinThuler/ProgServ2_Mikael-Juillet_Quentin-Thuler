@@ -27,6 +27,10 @@ class PendingVerificationController {
         $token = generateToken(6);
         $encryptedToken = encriptToken($token);
 
+        if ($payload['password']) {
+            $payload['password'] = password_hash($payload['password'], PASSWORD_DEFAULT);
+        }
+
         $pendingVerification = new PendingVerification($email, $encryptedToken, $purpose, payload: $payload);
         $existingPendingVerification = $this->pendingVerificationRequests->getByEmail($email);
 
