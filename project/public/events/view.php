@@ -30,6 +30,11 @@ if (!$event) {
 $pageTitle = $event->getTitle();
 $imagePath = $event->getImagePath();
 $hasValidImage = $imagePath !== null && str_starts_with($imagePath, '/uploads/events/');
+
+if (!$isAdmin) {
+    // TODO implement things to get specificly for Admin section.
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -68,6 +73,10 @@ $hasValidImage = $imagePath !== null && str_starts_with($imagePath, '/uploads/ev
 
             <?php if ($event->getCreatedAt()): ?>
                 <p><small><?= escape(translate('Publié le')) ?><?= escape($event->getCreatedAt()->format('d.m.Y à H:i')) ?></small></p>
+            <?php endif; ?>
+
+            <?php if ($isAdmin): ?>
+                <!-- TODO implement things to show when admin -->
             <?php endif; ?>
         </article>
     </main>

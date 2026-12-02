@@ -8,9 +8,17 @@ use function App\services\escape;
 use function App\services\translate;
 use function App\services\verifyCsrfToken;
 
-$pageTitle = 'Créer un participant';
+/* 
+* Create a participant (Admin only)
+*/ 
 
+$pageTitle = 'Créer un participant';
 $errors = [];
+
+if (!$isAdmin) {
+    header('Location: /account/login.php');
+    exit;
+}
 
 try {
     $requests = new ParticipantRequests($pdo);

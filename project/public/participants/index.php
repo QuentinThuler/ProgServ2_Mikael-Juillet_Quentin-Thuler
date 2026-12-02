@@ -8,8 +8,17 @@ use App\participant\ParticipantController;
 use function App\services\escape;
 use function App\services\translate;
 
+/* 
+* Show list of participants (Admin only)
+*/
+
 $errors = [];
 $pageTitle = 'Participants';
+
+if (!$isAdmin) {
+    header('Location: /account/login.php');
+    exit;
+}
 
 try {
     $requests = new ParticipantRequests($pdo);

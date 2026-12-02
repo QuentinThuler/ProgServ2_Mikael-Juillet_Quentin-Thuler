@@ -49,31 +49,31 @@ $hasValidImage = $imagePath !== null && str_starts_with($imagePath, '/uploads/ev
 
     <main>
         <article class="event-detail">
-            <h1><?= escape($event->getTitle(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></h1>
-            <p class="tagline"><strong><?= escape($event->getTagline(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></strong></p>
+            <h1><?= escape($event->getTitle()) ?></h1>
+            <p class="tagline"><strong><?= escape($event->getTagline()) ?></strong></p>
 
             <?php if ($hasValidImage): ?>
-                <img src="<?= escape($imagePath, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" alt="<?= escape($event->getTitle(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" />
+                <img src="<?= escape($imagePath) ?>" alt="<?= escape($event->getTitle()) ?>" />
             <?php endif; ?>
 
             <section class="event-info">
-                <p><strong><?= escape(translate('Date et heure')) ?></strong> <?= htmlspecialchars($event->getDateTime()->format('d.m.Y - H:i'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></p>
+                <p><strong><?= escape(translate('Date et heure')) ?></strong> <?= htmlspecialchars($event->getDateTime()->format('d.m.Y - H:i')) ?></p>
                 <p>
                     <strong><?= escape(translate('Lieu')) ?> :</strong>
-                    <?= htmlspecialchars($event->getAddress(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>, <?= htmlspecialchars($event->getCity(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
+                    <?= htmlspecialchars($event->getAddress()) ?>, <?= htmlspecialchars($event->getCity()) ?>
                     <?php if ($event->getRoom()): ?>
-                        (<?= escape(translate('Salle')) ?> :<?= htmlspecialchars($event->getRoom(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>)
+                        (<?= escape(translate('Salle')) ?> :<?= htmlspecialchars($event->getRoom()) ?>)
                     <?php endif; ?>
                 </p>
             </section>
 
             <section class="event-description">
                 <h2><?= escape(translate('Description')) ?></h2>
-                <p><?= nl2br(htmlspecialchars($event->getDescription(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')) ?></p>
+                <p><?= nl2br(htmlspecialchars($event->getDescription())) ?></p>
             </section>
 
             <?php if ($event->getCreatedAt()): ?>
-                <p><small><?= escape(translate('Publié le')) ?><?= htmlspecialchars($event->getCreatedAt()->format('d.m.Y à H:i'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></small></p>
+                <p><small><?= escape(translate('Publié le')) ?><?= htmlspecialchars($event->getCreatedAt()->format('d.m.Y à H:i')) ?></small></p>
             <?php endif; ?>
         </article>
     </main>

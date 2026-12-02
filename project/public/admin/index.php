@@ -9,8 +9,17 @@ use function App\services\verifyCsrfToken;
 use function App\services\escape;
 use function App\services\translate;
 
+/* 
+* Show admin dashboard (Admin only)
+*/
+
 $errors = [];
 $pageTitle = 'Espace administrateur';
+
+if (!$isAdmin) {
+    header('Location: /account/login.php');
+    exit;
+}
 
 // TODO : Implement a proper dashbord admin
 try {

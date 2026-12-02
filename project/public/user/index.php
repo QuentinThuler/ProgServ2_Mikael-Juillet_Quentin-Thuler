@@ -9,8 +9,17 @@ use App\user\UserController;
 use function App\services\escape;
 use function App\services\translate;
 
+/**
+ * Show list of users (Admin only)
+ */
+
 $errors = [];
 $pageTitle = 'Liste des utilisateurs';
+
+if (!$isAdmin) {
+    header('Location: /account/login.php');
+    exit;
+}
 
 try {
     $requests = new UserRequests($pdo);

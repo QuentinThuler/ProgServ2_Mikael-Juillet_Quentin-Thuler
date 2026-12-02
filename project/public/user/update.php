@@ -1,5 +1,4 @@
 <?php
-
 require_once __DIR__ . '/../../src/init.php';
 
 use App\participant\ParticipantRequests;
@@ -12,9 +11,14 @@ use function App\services\escape;
 use function App\services\translate;
 use function App\services\verifyCsrfToken;
 
-$pageTitle = 'Mise à jour du compte';
+/**
+ * Update details of a user (Connected user only)
+ */
 
-if (!isset($_SESSION['user_id'])) {
+$pageTitle = 'Mise à jour du compte';
+$errors = [];
+
+if (!$isConnected) {
     header('Location: /account/login.php');
     exit;
 }
@@ -28,8 +32,6 @@ $userController = new UserController(
     $participantRequests,
     $roleRequests
 );
-
-$errors = [];
 
 try {
     $user = $userController->show($_SESSION['user_id']);

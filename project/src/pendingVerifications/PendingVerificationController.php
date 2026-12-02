@@ -67,6 +67,8 @@ class PendingVerificationController {
         } else {
             throw new InvalidArgumentException('Le code de vérification est invalide ou a expiré.');
         }
+
+        unset($_SESSION["email_temp"]);
     }
 
     public function revalidate(string $email): void {
@@ -79,7 +81,7 @@ class PendingVerificationController {
         $token = generateToken(6);
         $encryptedToken = encriptToken($token);
 
-        $pendingVerification = new PendingVerification(email : $email, tokenHash : $encryptedToken, purpose : "");
+        $pendingVerification = new PendingVerification(email: $email, tokenHash: $encryptedToken, purpose: "");
         $existingPendingVerification = $this->pendingVerificationRequests->getByEmail($email);
 
         if (!$existingPendingVerification) {
