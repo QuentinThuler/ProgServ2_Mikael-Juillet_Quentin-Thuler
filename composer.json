@@ -13,7 +13,8 @@
             "project/src/services/functions.php",
             "project/src/services/constants.php",
             "project/src/services/security.php",
-            "project/src/services/tokenServices.php"
+            "project/src/services/tokenServices.php",
+            "project/src/services/imageManager.php"
         ]
     }
 }

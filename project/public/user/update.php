@@ -113,7 +113,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <p><?= escape($user->getEmail()) ?></p>
                 </div>
 
-                <form method="POST">
+                <form method="POST" enctype="multipart/form-data">
 
                     <input
                         type="hidden"
@@ -127,10 +127,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     <label for="image"><?= escape(translate('Image')) ?> :</label>
                     <input
-                        type="text"
+                        type="file"
                         name="image"
-                        id="image"
-                        value="<?= escape($user->getImage()) ?>">
+                        id="image">
 
                     <label for="linkedin"><?= escape(translate('LinkedIn')) ?> :</label>
                     <input

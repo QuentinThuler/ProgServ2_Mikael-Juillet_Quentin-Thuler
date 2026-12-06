@@ -8,6 +8,7 @@ use function App\services\translate;
 
 // TODO : missing try catch, can be cleaned and translated
 
+// Address exemple : http://localhost:8080/events/view.php?id=1 
 $eventId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, [
     'options' => ['min_range' => 1]
 ]);
@@ -40,11 +41,11 @@ if (!$isAdmin) {
 <!DOCTYPE html>
 <html lang="fr">
 
-<?php require_once __DIR__ . '/../components/head.php' ?>
+<?php require_once __DIR__ . '/../../components/head.php' ?>
 
 <body>
 
-    <?php require_once __DIR__ . '/../components/header.php' ?>
+    <?php require_once __DIR__ . '/../../components/header.php' ?>
 
     <main>
         <article class="event-detail">
@@ -81,7 +82,7 @@ if (!$isAdmin) {
         </article>
     </main>
 
-    <?php require_once __DIR__ . '/../components/footer.php' ?>
+    <?php require_once __DIR__ . '/../../components/footer.php' ?>
 </body>
 
 </html>
