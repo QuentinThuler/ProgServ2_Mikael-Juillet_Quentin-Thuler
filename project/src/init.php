@@ -6,15 +6,30 @@ require_once dirname(__DIR__, 2) . '/vendor/autoload.php';
 $translations = require __DIR__ . '/translations/translations.php';
 
 // --- Session ---
+// 30min timeout
+$timeout = 1800;
 if (session_status() === PHP_SESSION_NONE) {
     ini_set('session.use_strict_mode', '1');
+    ini_set('session.gc_maxlifetime', $timeout);
+
     session_set_cookie_params([
+        'lifetime' => 0,
         'httponly' => true,
         'samesite' => 'Lax',
         'secure'   => !empty($_SERVER['HTTPS']),
     ]);
     session_start();
 }
+
+if (
+    isset($_SESSION['last_activity']) &&
+    (time() - $_SESSION['last_activity']) > $timeout
+) {
+    $_SESSION = [];
+    session_destroy();
+    session_start();
+}
+$_SESSION['last_activity'] = time();
 
 $isConnected = isset($_SESSION['user_id']);
 $isAdmin     = $isConnected && ($_SESSION['role'] ?? '') === 'Administrator';
