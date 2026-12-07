@@ -35,7 +35,6 @@ if (!$event) {
 
 $pageTitle = $event->getTitle();
 $imagePath = $event->getImagePath();
-$hasValidImage = $imagePath !== null && str_starts_with($imagePath, '/uploads/events/');
 ?>
 
 <!DOCTYPE html>
@@ -44,7 +43,6 @@ $hasValidImage = $imagePath !== null && str_starts_with($imagePath, '/uploads/ev
 <?php require_once __DIR__ . '/../../components/head.php' ?>
 
 <body>
-
     <?php require_once __DIR__ . '/../../components/header.php' ?>
 
     <main>
@@ -52,9 +50,7 @@ $hasValidImage = $imagePath !== null && str_starts_with($imagePath, '/uploads/ev
             <h1><?= escape($event->getTitle()) ?></h1>
             <p class="tagline"><strong><?= escape($event->getTagline()) ?></strong></p>
 
-            <?php if ($hasValidImage): ?>
-                <img src="<?= escape($imagePath) ?>" alt="<?= escape($event->getTitle()) ?>" />
-            <?php endif; ?>
+            <img src="<?= $imagePath ?>" alt="<?= escape($event->getTitle()) ?>" />
 
             <section class="event-info">
                 <p><strong><?= escape(translate('Date et heure')) ?></strong> <?= htmlspecialchars($event->getDateTime()->format('d.m.Y - H:i')) ?></p>

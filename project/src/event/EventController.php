@@ -4,7 +4,7 @@ namespace App\event;
 
 use DateTime;
 use Exception;
-use finfo;
+use ImageDirectory;
 use InvalidArgumentException;
 
 class EventController {
@@ -48,13 +48,7 @@ class EventController {
             $imageUpload
         );
 
-        $imagePath = null;
-        if ($imageUpload !== null && $imageUpload['error'] === UPLOAD_ERR_OK) {
-            $imagePath = $this->saveEventImage($imageUpload);
-            if ($imagePath === null) {
-                throw new Exception("Impossible d'enregistrer l'image.");
-            }
-        }
+        $imagePath = saveImage($imageUpload, ImageDirectory::EVENTS);
 
         $event = new Event(
             $title,
@@ -134,59 +128,7 @@ class EventController {
             throw new InvalidArgumentException("La date et l'heure ne sont pas valides.");
         }
 
-        // Validation sécurisée de l'image
-        if ($imageFile !== null && $imageFile['error'] !== UPLOAD_ERR_NO_FILE) {
-            if (!isset($imageFile['tmp_name']) || !is_uploaded_file($imageFile['tmp_name'])) {
-                throw new InvalidArgumentException("Fichier téléversé invalide.");
-            }
-            if ($imageFile['error'] !== UPLOAD_ERR_OK) {
-                throw new InvalidArgumentException("Le téléversement de l'image a échoué.");
-            }
-
-            $realSize = filesize($imageFile['tmp_name']);
-            if ($realSize === false || $realSize <= 0 || $realSize > MAX_IMAGE_SIZE) {
-                throw new InvalidArgumentException("L'image est vide ou dépasse la taille maximale autorisée.");
-            }
-
-            $finfo = new finfo(FILEINFO_MIME_TYPE);
-            $mimeType = $finfo->file($imageFile['tmp_name']);
-            if ($mimeType === false || !isset(ALLOWED_IMAGE_TYPES[$mimeType])) {
-                throw new InvalidArgumentException("L'image doit être au format JPEG, PNG ou WebP.");
-            }
-
-            if (@getimagesize($imageFile['tmp_name']) === false) {
-                throw new InvalidArgumentException("Le fichier fourni n'est pas une image valide.");
-            }
-        }
-    }
-
-    private function saveEventImage(array $file): ?string {
-        $finfo = new finfo(FILEINFO_MIME_TYPE);
-        $mimeType = $finfo->file($file['tmp_name']);
-
-        if (!isset(ALLOWED_IMAGE_TYPES[$mimeType])) {
-            return null;
-        }
-
-        // Extension déterminée uniquement par notre liste blanche côté serveur
-        $extension = ALLOWED_IMAGE_TYPES[$mimeType];
-        // Nom aléatoire cryptographiquement sûr
-        $fileName  = bin2hex(random_bytes(16)) . '.' . $extension;
-        $dir       = __DIR__ . '/../../public/uploads/events';
-
-        if (!is_dir($dir) && !mkdir($dir, 0755, true)) {
-            return null;
-        }
-
-        $destination = $dir . '/' . $fileName;
-
-        if (!move_uploaded_file($file['tmp_name'], $destination)) {
-            return null;
-        }
-
-        // Droits en lecture/écriture uniquement (non exécutable)
-        chmod($destination, 0644);
-
-        return '/uploads/events/' . $fileName;
+        // Validate the image
+        imageChecker($imageFile);
     }
 }

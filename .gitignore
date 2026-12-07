@@ -16,3 +16,6 @@ Thumbs.db
 *.ini
 
 /vendor/
+
+/project/public/assets/images/events/
+/project/public/assets/images/users/

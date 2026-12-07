@@ -17,7 +17,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 $isConnected = isset($_SESSION['user_id']);
-$isAdmin     = $isConnected && ($_SESSION['role'] ?? '') === 'admin';
+$isAdmin     = $isConnected && ($_SESSION['role'] ?? '') === 'Administrator';
 
 // --- Database ---
 
@@ -39,7 +39,7 @@ if (isset($_GET['lang']) && is_string($_GET['lang']) && array_key_exists($_GET['
         'samesite' => 'Lax',
     ]);
     $_COOKIE['language'] = $_GET['lang'];
-} 
+}
 
 // Determining the Active Language
 $language = DEFAULT_LANGUAGE;
