@@ -6,6 +6,7 @@ use App\participant\Participant;
 use App\participant\ParticipantRequests;
 use App\pendingVerifications\IVerificationHandler;
 use App\role\RoleRequests;
+use ImageDirectory;
 use InvalidArgumentException;
 use RuntimeException;
 
@@ -117,11 +118,21 @@ class UserController implements IVerificationHandler {
             'password' => $user->getPassword()
         ]);
 
+        imageChecker($user->getImageFile());
+        $imageUpload = (defined('IMAGE_UPLOAD_ENABLED') && IMAGE_UPLOAD_ENABLED) ? $user->getImageFile() : null;
+
         $existingUser = $this->userRequests->getById($user->getId());
         if ($existingUser === null) {
             throw new RuntimeException('Utilisateur introuvable.');
         }
 
+        $imagePath = saveImage($imageUpload, ImageDirectory::USERS);
+        $previousImage = $user->getImage();
+        $user->setImage($imagePath);
+
+        if ($previousImage !== null && $previousImage !== '') {
+            deleteImage($previousImage);
+        }
         $this->userRequests->update($user);
     }
 

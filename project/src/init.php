@@ -18,7 +18,6 @@ if (session_status() === PHP_SESSION_NONE) {
 
 $isConnected = isset($_SESSION['user_id']);
 $isAdmin     = $isConnected && ($_SESSION['role'] ?? '') === 'Administrator';
-error_log("is admin : " . $isAdmin);
 
 // --- Database ---
 

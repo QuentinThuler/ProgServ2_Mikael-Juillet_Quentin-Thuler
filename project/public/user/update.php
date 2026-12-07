@@ -47,16 +47,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         verifyCsrfToken();
 
+        $imageFile = (isset($_FILES['image']) && is_array($_FILES['image'])) ? $_FILES['image'] : null;
+
         $userUpdated = new User(
             $user->getParticipant(),
             $user->getName(),
             $user->getPassword(),
             $user->getRole(),
             $_POST['description'] ?? '',
-            $_POST['image'] ?? '',
+            $user->getImage(),
             $_POST['linkedin'] ?? '',
             $_POST['phone'] ?? ''
         );
+        
+        $userUpdated->setImageFile($imageFile);
+
         $userUpdated->setId($user->getId());
 
         $userController->update($userUpdated);
@@ -125,11 +130,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         name="description"
                         id="description"><?= escape($user->getDescription()) ?></textarea>
 
-                    <label for="image"><?= escape(translate('Image')) ?> :</label>
-                    <input
-                        type="file"
-                        name="image"
-                        id="image">
+                    <?php if (defined('IMAGE_UPLOAD_ENABLED') && IMAGE_UPLOAD_ENABLED): ?>
+                        <label for="image"><?= escape(translate('Image')) ?></label>
+                        <?php if ($user->getImage()): ?>
+                            <div>
+                                <p>Image actuelle :</p>
+                                <img
+                                    src="<?= escape($user->getImage()) ?>"
+                                    alt="profile pic of <?= escape($user->getName()) ?>"
+                                    width="200" />
+                            </div>
+                        <?php endif; ?>
+                        <input type="file" id="image" name="image" accept="image/png, image/jpeg, image/webp" />
+                    <?php endif; ?>
 
                     <label for="linkedin"><?= escape(translate('LinkedIn')) ?> :</label>
                     <input

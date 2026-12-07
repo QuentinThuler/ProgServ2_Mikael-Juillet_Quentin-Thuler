@@ -12,6 +12,7 @@ class User {
     private string $password;
     private ?string $description;
     private ?string $image;
+    private ?array $imageFile;
     private ?string $linkedin;
     private ?string $phone;
     private Role $role;
@@ -40,6 +41,14 @@ class User {
         $this->id = $id;
     }
 
+    public function setImageFile(array $image): void {
+        $this->imageFile = $image;
+    }
+
+    public function setImage(string $imagePath): void {
+        $this->image = $imagePath;
+    }
+
     public function getId(): int {
         return $this->id;
     }
@@ -66,6 +75,10 @@ class User {
 
     public function getImage(): ?string {
         return $this->image;
+    }
+
+    public function getImageFile(): ?array {
+        return $this->imageFile;
     }
 
     public function getLinkedin(): ?string {
