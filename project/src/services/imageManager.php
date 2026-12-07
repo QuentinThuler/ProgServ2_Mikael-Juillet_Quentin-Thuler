@@ -108,6 +108,10 @@ function saveImage(array $imageFile, ImageDirectory $subDirectory): string {
 }
 
 function deleteImage(string $filePath): void {
+    if (!is_file($filePath)) {
+        return;
+    }
+
     if (!unlink($filePath)) {
         throw new RuntimeException("Unable to delete image.");
     }
