@@ -1,2 +1,5 @@
-@import 'varriables.css';
-@import 'styles.css';
+@import "layout.css";
+@import "base.css";
+@import "components/footer.css";
+@import "components/forms.css";
+@import "components/header.css";
