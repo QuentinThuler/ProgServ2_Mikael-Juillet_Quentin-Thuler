@@ -128,79 +128,91 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php require_once __DIR__ . '/../../components/header.php' ?>
 
     <main>
-        <article class="event-detail">
-            <h1><?= escape($event->getTitle()) ?></h1>
-            <p class="tagline"><strong><?= escape($event->getTagline()) ?></strong></p>
+        <?php if (!empty($errors)): ?>
 
-            <img src="<?= escape($imagePath) ?>" alt="<?= escape($event->getTitle()) ?>" />
-
-            <section class="event-info">
-                <p><strong><?= escape(translate('Date et heure')) ?>:</strong> <?= escape($event->getDateTime()->format('d.m.Y - H:i')) ?></p>
-                <p>
-                    <strong><?= escape(translate('Lieu')) ?> :</strong>
-                    <?= escape($event->getAddress()) ?>, <?= escape($event->getCity()) ?>
-                    <?php if ($event->getRoom()): ?>
-                        (<?= escape(translate('Salle')) ?> :<?= escape($event->getRoom()) ?>)
-                    <?php endif; ?>
+            <?php foreach ($errors as $error): ?>
+                <p class="error">
+                    <?= escape(translate($error)) ?>
                 </p>
-            </section>
+            <?php endforeach; ?>
 
-            <section class="event-description">
-                <h2><?= escape(translate('Description')) ?></h2>
-                <p><?= nl2br(escape($event->getDescription())) ?></p>
-            </section>
+        <?php else: ?>
 
-            <?php if ($event->getCreatedAt()): ?>
-                <p><small><?= escape(translate('Publié le')) ?><?= escape($event->getCreatedAt()->format('d.m.Y à H:i')) ?></small></p>
-            <?php endif; ?>
+            <article class="event-detail">
+                <h1><?= escape($event->getTitle()) ?></h1>
+                <p class="tagline"><strong><?= escape($event->getTagline()) ?></strong></p>
 
-            <?php if ($isAdmin): ?>
-                <section class="event-participants">
-                    <h2><?= escape(translate('Participants')) ?></h2>
-                    <?php if (!empty($participants)): ?>
-                        <p><?= escape(translate('Nombre de participants')) ?> : <?= count($participants) ?></p>
+                <img src="<?= escape($imagePath) ?>" alt="<?= escape($event->getTitle()) ?>" />
 
-                        <ul>
-                            <?php foreach ($participants as $participant): ?>
-                                <li><?= escape($participant->getEmail()) ?></li>
-                            <?php endforeach; ?>
-                        </ul>
-                    <?php else: ?>
-                        <p><?= escape(translate('Aucun participant pour cet évènement.')) ?></p>
-                    <?php endif; ?>
+                <section class="event-info">
+                    <p><strong><?= escape(translate('Date et heure')) ?>:</strong> <?= escape($event->getDateTime()->format('d.m.Y - H:i')) ?></p>
+                    <p>
+                        <strong><?= escape(translate('Lieu')) ?> :</strong>
+                        <?= escape($event->getAddress()) ?>, <?= escape($event->getCity()) ?>
+                        <?php if ($event->getRoom()): ?>
+                            (<?= escape(translate('Salle')) ?> :<?= escape($event->getRoom()) ?>)
+                        <?php endif; ?>
+                    </p>
+                </section>
+
+                <section class="event-description">
+                    <h2><?= escape(translate('Description')) ?></h2>
+                    <p><?= nl2br(escape($event->getDescription())) ?></p>
+                </section>
+
+                <?php if ($event->getCreatedAt()): ?>
+                    <p><small><?= escape(translate('Publié le')) ?><?= escape($event->getCreatedAt()->format('d.m.Y à H:i')) ?></small></p>
                 <?php endif; ?>
 
-                <div>
-                    <h3><?= escape(translate('S\'inscrire')) ?></h3>
-                    <form method="POST">
+                <?php if ($isAdmin): ?>
+                    <section class="event-participants">
+                        <h2><?= escape(translate('Participants')) ?></h2>
+                        <?php if (!empty($participants)): ?>
+                            <p><?= escape(translate('Nombre de participants')) ?> : <?= count($participants) ?></p>
 
-                        <input
-                            type="hidden"
-                            name="csrf_token"
-                            value="<?= escape($_SESSION['csrf_token'] ?? '') ?>">
+                            <ul>
+                                <?php foreach ($participants as $participant): ?>
+                                    <li><?= escape($participant->getEmail()) ?></li>
+                                <?php endforeach; ?>
+                            </ul>
+                        <?php else: ?>
+                            <p><?= escape(translate('Aucun participant pour cet évènement.')) ?></p>
+                        <?php endif; ?>
+                    <?php endif; ?>
 
-                        <div>
-                            <?php if (isset($_SESSION['email'])): ?>
-                                <input
-                                    type="hidden"
-                                    name="email"
-                                    value="<?= escape($_SESSION['email']) ?>">
-                            <?php else: ?>
-                                <label for="email"><?= escape(translate('Adresse e-mail')) ?></label>
-                                <input
-                                    placeholder="<?= escape(translate('Votre adresse email')) ?>"
-                                    type="email"
-                                    id="email"
-                                    name="email"
-                                    value="<?= escape($_POST['email'] ?? '') ?>"
-                                    required>
-                            <?php endif; ?>
-                        </div>
-                        <button type="submit"><?= escape(translate('Continuer')) ?></button>
-                    </form>
-                </div>
+                    <div>
+                        <h3><?= escape(translate('S\'inscrire')) ?></h3>
+                        <form method="POST">
 
-        </article>
+                            <input
+                                type="hidden"
+                                name="csrf_token"
+                                value="<?= escape($_SESSION['csrf_token'] ?? '') ?>">
+
+                            <div>
+                                <?php if (isset($_SESSION['email'])): ?>
+                                    <input
+                                        type="hidden"
+                                        name="email"
+                                        value="<?= escape($_SESSION['email']) ?>">
+                                <?php else: ?>
+                                    <label for="email"><?= escape(translate('Adresse e-mail')) ?></label>
+                                    <input
+                                        placeholder="<?= escape(translate('Votre adresse email')) ?>"
+                                        type="email"
+                                        id="email"
+                                        name="email"
+                                        value="<?= escape($_POST['email'] ?? '') ?>"
+                                        required>
+                                <?php endif; ?>
+                            </div>
+                            <button type="submit"><?= escape(translate('Continuer')) ?></button>
+                        </form>
+                    </div>
+
+            </article>
+
+        <?php endif; ?>
     </main>
 
     <?php require_once __DIR__ . '/../../components/footer.php' ?>
