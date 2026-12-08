@@ -8,14 +8,21 @@ use DateTime;
 use PDO;
 
 class RegistrationRequests {
-    private $pdo;
+    private PDO $connection;
 
-    public function __construct(PDO $pdo) {
-        $this->pdo = $pdo;
+    public function __construct(PDO $connection) {
+        $this->connection = $connection;
     }
 
-    public function create(Registration $registration): int {
-        $stmt = $this->pdo->prepare("INSERT INTO registrations (event_id, participant_id, registration_date, reminder_sent, utm_source, utm_medium, utm_campaign) VALUES (:event_id, :participant_id, :registration_date, :reminder_sent, :utm_source, :utm_medium, :utm_campaign)");
+    /**
+     * Create a new registration in the database
+     * @param Registration $registration The registration to be created
+     * @return void
+     */
+    public function create(Registration $registration): void {
+        $sql = 'INSERT INTO registrations (event_id, participant_id, registration_date, reminder_sent, utm_source, utm_medium, utm_campaign) VALUES (:event_id, :participant_id, :registration_date, :reminder_sent, :utm_source, :utm_medium, :utm_campaign)';
+
+        $stmt = $this->connection->prepare($sql);
         $stmt->execute([
             ':event_id' => $registration->getEventId(),
             ':participant_id' => $registration->getParticipant()->getid(),
@@ -25,48 +32,87 @@ class RegistrationRequests {
             ':utm_medium' => $registration->getUtmMedium(),
             ':utm_campaign' => $registration->getUtmCampaign()
         ]);
-        return (int)$this->pdo->lastInsertId();
     }
 
-    // get by event id and participant id 
-    public function getByEventAndParticipant(int $event_id, int $participant_id): ?array {
-        $stmt = $this->pdo->prepare("SELECT * FROM registrations WHERE event_id = :event_id AND participant_id = :participant_id");
+    /**
+     * Get a registration by its event and participant IDs
+     * @param int $event_id The ID of the event
+     * @param int $participant_id The ID of the participant
+     * @return ?Event The event if found, null otherwise
+     */
+    public function getByEventAndParticipant(int $event_id, int $participant_id): ?Event {
+        $sql = 'SELECT * FROM registrations WHERE event_id = :event_id AND participant_id = :participant_id';
+        $stmt = $this->connection->prepare($sql);
         $stmt->execute([
             ':event_id' => $event_id,
             ':participant_id' => $participant_id
         ]);
+
         $registration = $stmt->fetch(PDO::FETCH_ASSOC);
-        return $registration ?: null;
+
+        if ($registration === false) {
+            return null;
+        }
+
+        return new Event(
+            $registration['title'],
+            $registration['description'],
+            $registration['tagline'],
+            $registration['address'],
+            $registration['city'],
+            $registration['room'],
+            new DateTime($registration['date_time']),
+            $registration['image'],
+            (int) $registration['created_by']
+        );
     }
 
+    /**
+     * Get all participants for a specific event
+     * @param int $event_id The ID of the event
+     * @return array The list of participants
+     */
     public function getAllParticipantsForEvent(int $event_id): array {
-        $stmt = $this->pdo->prepare("SELECT * FROM registrations WHERE event_id = :event_id");
+        $sql = '
+        SELECT p.*
+        FROM registrations r
+        INNER JOIN participants p ON p.id = r.participant_id
+        WHERE r.event_id = :event_id';
+
+        $stmt = $this->connection->prepare($sql);
         $stmt->execute([':event_id' => $event_id]);
 
-        //check if not empty
-        if ($stmt->rowCount() === 0) {
-            return [];
+        $participants = [];
+        while ($registration = $stmt->fetch(PDO::FETCH_ASSOC)) {
+
+            $participant = new Participant(
+                email: $registration['email']
+            );
+            $participant->setID((int) $registration['id']);
+            $participants[] = $participant;
         }
 
-        $participants = [];
-        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $registration) {
-            $participantNew = new Participant(email: $registration['email']);
-            $participantNew->setID($registration['participant_id']);
-            $participants[] = $participantNew;
-        }
         return $participants;
     }
 
+    /**
+     * Get all events for a specific participant
+     * @param int $participant_id The ID of the participant
+     * @return array The list of events
+     */
     public function getAllEventsForParticipant(int $participant_id): array {
-        $stmt = $this->pdo->prepare("SELECT * FROM registrations WHERE participant_id = :participant_id");
+        $sql = '
+        SELECT e.*
+        FROM registrations r
+        INNER JOIN events e ON e.id = r.event_id
+        WHERE r.participant_id = :participant_id';
+
+        $stmt = $this->connection->prepare($sql);
         $stmt->execute([':participant_id' => $participant_id]);
-        if ($stmt->rowCount() === 0) {
-            return [];
-        }
 
         $events = [];
-        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $registration) {
-            $eventNew = new Event(
+        while ($registration = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $event = new Event(
                 $registration['title'],
                 $registration['description'],
                 $registration['tagline'],
@@ -77,8 +123,7 @@ class RegistrationRequests {
                 $registration['image'],
                 (int) $registration['created_by']
             );
-
-            $events[] = $eventNew;
+            $events[] = $event;
         }
         return $events;
     }
