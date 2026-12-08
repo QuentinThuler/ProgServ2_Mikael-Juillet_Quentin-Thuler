@@ -47,7 +47,7 @@ class RegistrationController implements IVerificationHandler {
         //normalize values
         $email = normalizeEmail($email);
         $eventId = normalizePositiveInt($eventId);
-        $utmSource = normalizeString($$utmSource);
+        $utmSource = normalizeString($utmSource);
         $utmMedium = normalizeString($utmMedium);
         $utmCampaign = normalizeString($utmCampaign);
 

@@ -10,71 +10,87 @@ use App\registration\RegistrationController;
 use App\registration\RegistrationRequests;
 
 use function App\services\escape;
+use function App\services\normalizePositiveInt;
 use function App\services\translate;
 use function App\services\verifyCsrfToken;
 
-// TODO : missing try catch, can be cleaned and translated
-
-// Address exemple : http://localhost:8080/events/view.php?id=1 
-$eventId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, [
-    'options' => ['min_range' => 1]
-]);
-
-if (!$eventId) {
-    http_response_code(400);
-    die("Identifiant d'évènement invalide.");
-}
-
 $eventRequests = new EventRequests($pdo);
 $eventController = new EventController($eventRequests);
-$registrationRequests = new RegistrationRequests($pdo);
-$registrationController = new RegistrationController($registrationRequests, $eventRequests, new ParticipantRequests($pdo));
+$registrationController = new RegistrationController(new RegistrationRequests($pdo), $eventRequests, new ParticipantRequests($pdo));
 
-$event = $eventController->show($eventId);
+// Address exemple : http://localhost:8080/events/view.php?id=1 
+$eventId = normalizePositiveInt($_GET['id']);
 
-if (!$event) {
-    http_response_code(404);
-    die("Évènement introuvable.");
+// No events have taken place 
+if (!$eventId) {
+    http_response_code(400);
+    require __DIR__ . '/../errors/400.php';
+    exit;
 }
+
+// Get event
+try {
+    $event = $eventController->show($eventId);
+} catch (Throwable $e) {
+    error_log('Event retrieval error: ' . $e->getMessage());
+
+    http_response_code(500);
+    require __DIR__ . '/../errors/500.php';
+    exit;
+}
+
+if ($event === null) {
+    http_response_code(404);
+    require __DIR__ . '/../errors/404.php';
+    exit;
+}
+
 
 $pageTitle = $event->getTitle();
 $imagePath = $event->getImagePath();
-$hasValidImage = $imagePath !== null && str_starts_with($imagePath, '/uploads/events/');
 
+
+// Restoring Participants (Admin)
 if ($isAdmin) {
-    $participants = $registrationController->index($eventId);
+    try {
+        $participants = $registrationController->index($eventId);
+    } catch (Throwable $e) {
+        error_log('Participants retrieval error: ' . $e->getMessage());
+        $errors[] = 'Impossible de charger la liste des participants.';
+    }
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     try {
-        $pendingVerificationRequest = new PendingVerificationRequests($pdo);
-        $pendingVerificationController = new PendingVerificationController($pendingVerificationRequest);
-
         verifyCsrfToken();
 
-        if (isset($_SESSION['user_id'])) {
-            $registrationController->create(
-                $_SESSION['email'],
-                $event->getId() ?? null,
-                $_GET['utm_source'] ?? null,
-                $_GET['utm_medium'] ?? null,
-                $_GET['utm_campaign'] ?? null
-            );
-        }else {
-            $payload = [
-                'event_id' => $event->getId() ?? null,
-                'utm_source' => $_GET['utm_source'] ?? null,
-                'utm_medium' => $_GET['utm_medium'] ?? null,
-                'utm_campaign' => $_GET['utm_campaign'] ?? null
-            ];
-
-            $pendingVerificationController->create(
-                email: $_POST['email'] ?? '',
-                purpose: 'event_registration',
-                payload: $payload
-            );
+        // Get utm values
+        $utm = [];
+        foreach (['utm_source', 'utm_medium', 'utm_campaign'] as $key) {
+            $value = $_GET[$key] ?? null;
+            $utm[$key] = is_string($value) ? $value : null;
         }
+
+        // If connected user directly create 
+        if (isset($_SESSION['user_id'])) {
+
+            $email = $_SESSION['email'] ?? '';
+
+            $registrationController->create(
+                $email,
+                $event->getId(),
+                $utm['utm_source'],
+                $utm['utm_medium'],
+                $utm['utm_campaign']
+            );
+
+            header('Location: /events/view.php?id=' . $eventId);
+            exit;
+        }
+
+        // Not Connected User
+        $pendingVerificationController = new PendingVerificationController(new PendingVerificationRequests($pdo));
 
         $payload = [
             'event_id' => $event->getId() ?? null,
@@ -89,12 +105,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             payload: $payload
         );
 
+        // Redirect to email address verification
         header('Location: /account/validation.php');
         exit;
-    } catch (InvalidArgumentException | RuntimeException $e) {
+    } catch (InvalidArgumentException $e) {
         $errors[] = $e->getMessage();
     } catch (Throwable $e) {
-        error_log($e->getMessage());
+        error_log('Event registration error: ' . $e->getMessage());
         $errors[] = 'Une erreur interne est survenue. Veuillez réessayer.';
     }
 }
@@ -115,9 +132,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <h1><?= escape($event->getTitle()) ?></h1>
             <p class="tagline"><strong><?= escape($event->getTagline()) ?></strong></p>
 
-            <?php if ($hasValidImage): ?>
-                <img src="<?= escape($imagePath) ?>" alt="<?= escape($event->getTitle()) ?>" />
-            <?php endif; ?>
+            <img src="<?= escape($imagePath) ?>" alt="<?= escape($event->getTitle()) ?>" />
 
             <section class="event-info">
                 <p><strong><?= escape(translate('Date et heure')) ?>:</strong> <?= escape($event->getDateTime()->format('d.m.Y - H:i')) ?></p>

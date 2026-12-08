@@ -23,6 +23,9 @@ function translate(string $key): string {
  * @throws InvalidArgumentException
  */
 function normalizeEmail(string $email): string {
+    if (!is_string($email)) {
+        throw new InvalidArgumentException('Adresse email non valide.');
+    }
     $email = trim($email);
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         throw new InvalidArgumentException("Adresse e-mail non valide.");

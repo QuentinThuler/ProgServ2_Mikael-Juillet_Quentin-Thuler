@@ -36,6 +36,9 @@ return [
         'La chaîne dépasse la longueur maximale autorisée.' => 'The chain exceeds the maximum allowed length.',
         'Nombre entier invalide.' => 'Invalid integer.',
         'Participant ou événement non valide.' => 'Invalid participant or event.',
+        'Événement introuvable' => 'Event Not Found',
+        'Désolé, l\'événement que vous recherchez n\'existe pas ou n\'est plus disponible.' => 'Sorry, the event you\'re looking for does not exist or is no longer available.',
+        
         
 
         // Events pages
