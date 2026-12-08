@@ -29,8 +29,8 @@ try {
         verifyCsrfToken();
 
         $pendingVerificationController->validate(
-            $_SESSION['email_temp'] ?? null,
-            $_POST['verification_token'] ?? null
+            $_SESSION['email_temp'] ?? '',
+            $_POST['verification_token'] ?? ''
         );
 
         header('Location: /index.php');
@@ -39,7 +39,7 @@ try {
 } catch (InvalidArgumentException | RuntimeException $e) {
     $errors[] = $e->getMessage();
 } catch (Throwable $e) {
-    error_log($e->getMessage());
+    error_log('Event registration error: ' . $e->getMessage());
     $errors[] = 'Une erreur interne est survenue. Veuillez réessayer.';
 }
 ?>

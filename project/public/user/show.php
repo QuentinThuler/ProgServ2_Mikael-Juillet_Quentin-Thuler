@@ -45,7 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $controller->delete($_SESSION['user_id']);
     } catch (Throwable $e) {
-        error_log($e->getMessage());
+        error_log('Event registration error: ' . $e->getMessage());
 
         $errors[] = $e instanceof InvalidArgumentException
             ? $e->getMessage()

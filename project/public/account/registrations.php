@@ -15,12 +15,11 @@ $pageTitle = escape(translate('Mes inscriptions'));
 
 try {
     $registrationController = new RegistrationController(new RegistrationRequests($pdo), new EventRequests($pdo), new ParticipantRequests($pdo));
-    $events = $registrationController->show($_SESSION['email']);
-
+    $events = $registrationController->show($_SESSION['email'] ?? '');
 } catch (InvalidArgumentException | RuntimeException $e) {
     $errors[] = $e->getMessage();
 } catch (Throwable $e) {
-    error_log($e->getMessage());
+    error_log('Event registration error: ' . $e->getMessage());
     $errors[] = 'Une erreur interne est survenue. Veuillez réessayer.';
 }
 ?>

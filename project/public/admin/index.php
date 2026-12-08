@@ -40,7 +40,7 @@ try {
 } catch (InvalidArgumentException | RuntimeException $e) {
     $errors[] = $e->getMessage();
 } catch (Throwable $e) {
-    error_log($e->getMessage());
+    error_log('Event registration error: ' . $e->getMessage());
     $errors[] = 'Une erreur interne est survenue. Veuillez réessayer.';
 }
 ?>

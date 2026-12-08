@@ -59,7 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_POST['linkedin'] ?? '',
             $_POST['phone'] ?? ''
         );
-        
+
         $userUpdated->setImageFile($imageFile);
 
         $userUpdated->setId($user->getId());
@@ -69,7 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         header('Location: /user/show.php');
         exit;
     } catch (Throwable $e) {
-        error_log($e->getMessage());
+        error_log('Event registration error: ' . $e->getMessage());
 
         $errors[] = $e instanceof InvalidArgumentException
             ? $e->getMessage()
