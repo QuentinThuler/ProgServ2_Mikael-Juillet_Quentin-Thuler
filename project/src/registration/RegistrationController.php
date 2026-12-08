@@ -47,9 +47,9 @@ class RegistrationController implements IVerificationHandler {
         //normalize values
         $email = normalizeEmail($email);
         $eventId = normalizePositiveInt($eventId);
-        $utmSource = normalizeString($utmSource);
-        $utmMedium = normalizeString($utmMedium);
-        $utmCampaign = normalizeString($utmCampaign);
+        $utmSource = normalizeString($utmSource, maxLength: 255, fieldName: 'UTM Source');
+        $utmMedium = normalizeString($utmMedium, maxLength: 255, fieldName: 'UTM Medium');
+        $utmCampaign = normalizeString($utmCampaign, maxLength: 255, fieldName: 'UTM Campaign');
 
         $participant = $this->getParticipant($email);
         $event = $this->eventRequests->getEventById($eventId);

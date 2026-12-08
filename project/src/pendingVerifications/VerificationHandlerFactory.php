@@ -32,7 +32,8 @@ class VerificationHandlerFactory {
                     new RoleRequests($pdo)
                 );
             default:
-                throw new RuntimeException("Unknown purpose: $purpose");
+                error_log('Unknown purpose: ' . $purpose);
+                throw new RuntimeException("Unknown purpose: ");
         }
     }
 }

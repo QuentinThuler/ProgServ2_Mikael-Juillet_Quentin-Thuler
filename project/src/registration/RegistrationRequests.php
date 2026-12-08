@@ -130,7 +130,7 @@ class RegistrationRequests {
      * @return Event The created Event object
      */
     private function createEvent(array $data): Event {
-        return new Event(
+        $event = new Event(
             $data['title'],
             $data['description'],
             $data['tagline'],
@@ -141,6 +141,8 @@ class RegistrationRequests {
             $data['image'],
             (int) $data['created_by']
         );
+        $event->setEventAllValues((int) $data['id'], new DateTime($data['created_at']));
+        return $event;
     }
 
     /**

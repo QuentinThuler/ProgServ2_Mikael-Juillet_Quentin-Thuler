@@ -3,9 +3,12 @@
 namespace App\event;
 
 use DateTime;
-use Exception;
 use ImageDirectory;
 use InvalidArgumentException;
+use RuntimeException;
+
+use function App\services\normalizePositiveInt;
+use function App\services\normalizeString;
 
 class EventController {
     private EventRequests $eventRequests;
@@ -23,17 +26,19 @@ class EventController {
     }
 
     public function show(int $id): ?Event {
+        $id = normalizePositiveInt($id);
         return $this->eventRequests->getEventById($id);
     }
 
     public function create(array $postData, ?array $imageFile, int $userId): int {
-        $title = trim($postData['title'] ?? '');
-        $description = trim($postData['description'] ?? '');
-        $tagline = trim($postData['tagline'] ?? '');
-        $address = trim($postData['address'] ?? '');
-        $city = trim($postData['city'] ?? '');
-        $room = trim($postData['room'] ?? '');
-        $dateTimeStr = trim($postData['date_time'] ?? '');
+
+        $title = normalizeString($postData['title'], maxLength: 255, fieldName: 'Le titre');
+        $description = normalizeString($postData['description'], maxLength: 500, fieldName: 'La description');
+        $tagline = normalizeString($postData['tagline'], maxLength: 80, fieldName: 'La phrase d\'accroche');
+        $address = normalizeString($postData['address'], maxLength: 60, fieldName: 'L\'adresse');
+        $city = normalizeString($postData['city'], maxLength: 40, fieldName: 'La ville');
+        $room = normalizeString($postData['room'], maxLength: 20, fieldName: 'La salle');
+        $dateTimeStr = normalizeString($postData['date_time']);
 
         $imageUpload = (defined('IMAGE_UPLOAD_ENABLED') && IMAGE_UPLOAD_ENABLED) ? $imageFile : null;
 
@@ -43,7 +48,6 @@ class EventController {
             $tagline,
             $address,
             $city,
-            $room,
             $dateTimeStr,
             $imageUpload
         );
@@ -65,7 +69,7 @@ class EventController {
         $newEventId = $this->eventRequests->create($event);
 
         if ($newEventId === null) {
-            throw new Exception("Une erreur est survenue lors de l'ajout de l'évènement.");
+            throw new RuntimeException("Une erreur est survenue lors de l'ajout de l'évènement.");
         }
 
         return $newEventId;
@@ -77,47 +81,27 @@ class EventController {
         string $tagline,
         string $address,
         string $city,
-        string $room,
         string $dateTimeStr,
         ?array $imageFile = null
     ): void {
         if ($title === '') {
             throw new InvalidArgumentException("Le titre est obligatoire.");
         }
-        if (mb_strlen($title) > 255) {
-            throw new InvalidArgumentException("Le titre ne peut pas faire plus de 255 caractères.");
-        }
 
         if ($description === '') {
             throw new InvalidArgumentException("La description est obligatoire.");
-        }
-        if (mb_strlen($description) > 500) {
-            throw new InvalidArgumentException("La description ne peut pas faire plus de 500 caractères.");
         }
 
         if ($tagline === '') {
             throw new InvalidArgumentException("La phrase d'accroche est obligatoire.");
         }
-        if (mb_strlen($tagline) > 80) {
-            throw new InvalidArgumentException("La phrase d'accroche ne peut pas faire plus de 80 caractères.");
-        }
 
         if ($address === '') {
             throw new InvalidArgumentException("L'adresse est obligatoire.");
         }
-        if (mb_strlen($address) > 60) {
-            throw new InvalidArgumentException("L'adresse ne peut pas faire plus de 60 caractères.");
-        }
 
         if ($city === '') {
             throw new InvalidArgumentException("La ville est obligatoire.");
-        }
-        if (mb_strlen($city) > 40) {
-            throw new InvalidArgumentException("La ville ne peut pas faire plus de 40 caractères.");
-        }
-
-        if (mb_strlen($room) > 20) {
-            throw new InvalidArgumentException("La salle ne peut pas faire plus de 20 caractères.");
         }
 
         if ($dateTimeStr === '') {

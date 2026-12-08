@@ -38,8 +38,42 @@ return [
         'Participant ou événement non valide.' => 'Invalid participant or event.',
         'Événement introuvable' => 'Event Not Found',
         'Désolé, l\'événement que vous recherchez n\'existe pas ou n\'est plus disponible.' => 'Sorry, the event you\'re looking for does not exist or is no longer available.',
-        
-        
+        // Errors for events 
+        'Une erreur est survenue lors de l\'ajout de l\'évènement.' => 'An error occurred while adding the event.',
+        'Le titre est obligatoire.' => 'The title is required.',
+        'La description est obligatoire.' => 'The description is required.',
+        'La phrase d\'accroche est obligatoire.' => 'The tagline is required.',
+        'L\'adresse est obligatoire.' => 'The address is required.',
+        'La ville est obligatoire.' => 'The city is required.',
+        'La date et l\'heure sont obligatoires.' => 'The date and time are required.',
+        'La date et l\'heure ne sont pas valides.' => 'The date and time are invalid.',
+        // Errors for users
+        'Un participant avec cet e-mail existe déjà.' => 'A participant with this email address already exists.',
+        'Aucune demande de vérification en attente trouvée pour cet e-mail.' => 'No pending verification requests were found for this email address.',
+        'Le code de vérification est invalide ou a expiré.' => 'The verification code is invalid or has expired.',
+        'Le nom est obligatoire.' => 'The name is required.',
+        'Le mot de passe doit contenir au moins 8 caractères.' => 'The password must be at least 8 characters long.',
+        'La connexion a échoué, veuillez vérifier votre mot de passe ou email.' => 'Login failed, please check your password or email.',
+        'Le nom' => 'The name',
+        'La description' => 'The description',
+        'Le profil LinkedIn' => 'The LinkedIn profile',
+        'Le numéro de téléphone' => 'The phone number',
+
+        // Length validation
+        'UTM Source ne peut pas dépasser 255 caractères.' => 'UTM Source cannot exceed 255 characters.',
+        'UTM Medium ne peut pas dépasser 255 caractères.' => 'UTM Medium cannot exceed 255 characters.',
+        'UTM Campaign ne peut pas dépasser 255 caractères.' => 'UTM Campaign cannot exceed 255 characters.',
+        'Le nom ne peut pas dépasser 100 caractères.' => 'The name cannot exceed 100 characters.',
+        'Le profil LinkedIn ne peut pas dépasser 255 caractères.' => 'The LinkedIn profile cannot exceed 255 characters.',
+        'Le numéro de téléphone ne peut pas dépasser 20 caractères.' => 'The phone number cannot exceed 20 characters.',
+        'L\'adresse e-mail ne peut pas dépasser 255 caractères.' => 'The email address cannot exceed 255 characters.',
+        'Le token ne peut pas dépasser 6 caractères.' => 'The token cannot be longer than 6 characters.',
+        'Le titre ne peut pas dépasser 255 caractères.' => 'The title cannot exceed 255 characters.',
+        'La description ne peut pas dépasser 500 caractères.' => 'The description cannot exceed 500 characters.',
+        'La phrase d\'accroche ne peut pas dépasser 80 caractères.' => 'The tagline cannot exceed 80 characters.',
+        'L\'adresse ne peut pas dépasser 60 caractères.' => 'The address cannot exceed 60 characters.',
+        'La ville ne peut pas dépasser 40 caractères.' => 'The city cannot exceed 40 characters.',
+        'La salle ne peut pas dépasser 20 caractères.' => 'The room cannot exceed 20 characters.',
 
         // Events pages
         'Évènements à venir' => 'Upcoming events',
