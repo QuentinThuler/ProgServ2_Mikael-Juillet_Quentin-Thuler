@@ -41,7 +41,7 @@ class RegistrationController implements IVerificationHandler {
         if (!$registration) {
             $this->registrationRequests->create(
                 new Registration(
-                    event_id: $event->getId(),
+                    event: $event,
                     participant: $participant,
                     registration_date: new \DateTime(),
                     reminder_sent: false,

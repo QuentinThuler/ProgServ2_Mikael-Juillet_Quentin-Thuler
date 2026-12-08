@@ -2,12 +2,13 @@
 
 namespace App\registration;
 
+use App\event\Event;
 use App\participant\Participant;
 use DateTime;
 
 class Registration {
     private ?int $id;
-    private int $event_id;
+    private Event $event;
     private Participant $participant;
     private DateTime $registration_date;
     private bool $reminder_sent;
@@ -16,7 +17,7 @@ class Registration {
     private ?string $utm_campaign;
 
     public function __construct(
-        int $event_id,
+        Event $event,
         Participant $participant,
         DateTime $registration_date,
         ?bool $reminder_sent = false,
@@ -24,7 +25,7 @@ class Registration {
         ?string $utm_medium = null,
         ?string $utm_campaign = null
     ) {
-        $this->event_id = $event_id;
+        $this->event = $event;
         $this->participant = $participant;
         $this->registration_date = $registration_date;
         $this->reminder_sent = $reminder_sent;
@@ -41,8 +42,8 @@ class Registration {
         $this->id = $id;
     }
 
-    public function getEventId(): int {
-        return $this->event_id;
+    public function getEvent(): Event {
+        return $this->event;
     }
 
     public function getParticipant(): Participant {

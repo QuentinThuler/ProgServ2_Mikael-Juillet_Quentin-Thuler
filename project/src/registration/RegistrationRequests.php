@@ -24,7 +24,7 @@ class RegistrationRequests {
 
         $stmt = $this->connection->prepare($sql);
         $stmt->execute([
-            ':event_id' => $registration->getEventId(),
+            ':event_id' => $registration->getEvent()->getId(),
             ':participant_id' => $registration->getParticipant()->getid(),
             ':registration_date' => $registration->getRegistrationDate()->format('Y-m-d H:i:s'),
             ':reminder_sent' => (int) $registration->isReminderSent(),
@@ -35,36 +35,46 @@ class RegistrationRequests {
     }
 
     /**
-     * Get a registration by its event and participant IDs
+     * Get a registration by event ID and participant ID
      * @param int $event_id The ID of the event
      * @param int $participant_id The ID of the participant
-     * @return ?Event The event if found, null otherwise
+     * @return Registration|null The registration if found, null otherwise
      */
-    public function getByEventAndParticipant(int $event_id, int $participant_id): ?Event {
-        $sql = 'SELECT * FROM registrations WHERE event_id = :event_id AND participant_id = :participant_id';
+    public function getByEventAndParticipant(
+        int $event_id,
+        int $participant_id
+    ): ?Registration {
+        $sql = '
+        SELECT
+            r.*,
+            e.title,
+            e.description,
+            e.tagline,
+            e.address,
+            e.city,
+            e.room,
+            e.date_time,
+            e.image,
+            e.created_by,
+            p.email
+        FROM registrations r
+        INNER JOIN events e ON e.id = r.event_id
+        INNER JOIN participants p ON p.id = r.participant_id
+        WHERE r.event_id = :event_id
+        AND r.participant_id = :participant_id
+        LIMIT 1';
+
         $stmt = $this->connection->prepare($sql);
         $stmt->execute([
             ':event_id' => $event_id,
             ':participant_id' => $participant_id
         ]);
-
         $registration = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if ($registration === false) {
             return null;
         }
-
-        return new Event(
-            $registration['title'],
-            $registration['description'],
-            $registration['tagline'],
-            $registration['address'],
-            $registration['city'],
-            $registration['room'],
-            new DateTime($registration['date_time']),
-            $registration['image'],
-            (int) $registration['created_by']
-        );
+        return $this->createRegistration($registration);
     }
 
     /**
@@ -83,13 +93,8 @@ class RegistrationRequests {
         $stmt->execute([':event_id' => $event_id]);
 
         $participants = [];
-        while ($registration = $stmt->fetch(PDO::FETCH_ASSOC)) {
-
-            $participant = new Participant(
-                email: $registration['email']
-            );
-            $participant->setID((int) $registration['id']);
-            $participants[] = $participant;
+        while ($data = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $participants[] = $this->createParticipant($data);
         }
 
         return $participants;
@@ -111,20 +116,62 @@ class RegistrationRequests {
         $stmt->execute([':participant_id' => $participant_id]);
 
         $events = [];
-        while ($registration = $stmt->fetch(PDO::FETCH_ASSOC)) {
-            $event = new Event(
-                $registration['title'],
-                $registration['description'],
-                $registration['tagline'],
-                $registration['address'],
-                $registration['city'],
-                $registration['room'],
-                new DateTime($registration['date_time']),
-                $registration['image'],
-                (int) $registration['created_by']
-            );
-            $events[] = $event;
+        while ($data = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $events[] = $this->createEvent($data);
         }
         return $events;
+    }
+
+    // PRIVATE METHODS
+
+    /**
+     * Create an Event object from database data
+     * @param array $data The database row data
+     * @return Event The created Event object
+     */
+    private function createEvent(array $data): Event {
+        return new Event(
+            $data['title'],
+            $data['description'],
+            $data['tagline'],
+            $data['address'],
+            $data['city'],
+            $data['room'],
+            new DateTime($data['date_time']),
+            $data['image'],
+            (int) $data['created_by']
+        );
+    }
+
+    /**
+     * Create a Participant object from database data
+     * @param array $data The database row data
+     * @return Participant The created Participant object
+     */
+    private function createParticipant(array $data): Participant {
+        $participant = new Participant(
+            email: $data['email']
+        );
+
+        $participant->setID((int) $data['id']);
+
+        return $participant;
+    }
+
+    /**
+     * Create a Registration object from database data
+     * @param array $data The database row data
+     * @return Registration The created Registration object
+     */
+    private function createRegistration(array $data): Registration {
+        return new Registration(
+            event: $this->createEvent($data),
+            participant: $this->createParticipant($data),
+            registration_date: new DateTime($data['registration_date']),
+            reminder_sent: (bool) $data['reminder_sent'],
+            utm_source: $data['utm_source'],
+            utm_medium: $data['utm_medium'],
+            utm_campaign: $data['utm_campaign']
+        );
     }
 }
