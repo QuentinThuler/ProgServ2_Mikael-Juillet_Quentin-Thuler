@@ -3,7 +3,8 @@
     "description": "PHP application",
     "type": "project",
     "require": {
-        "php": ">=8.4"
+        "php": ">=8.4",
+        "phpmailer/phpmailer": "^7.5"
     },
     "autoload": {
         "psr-4": {

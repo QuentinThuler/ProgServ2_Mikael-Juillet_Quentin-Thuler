@@ -2,14 +2,18 @@
 
 namespace App\pendingVerifications;
 
+use App\mailer\Mailer;
 use DateTime;
+use Exception;
 use InvalidArgumentException;
+use RuntimeException;
 
 use function App\services\compareToken;
 use function App\services\encriptToken;
 use function App\services\generateToken;
 use function App\services\normalizeEmail;
 use function App\services\normalizeString;
+use function App\services\translate;
 
 class PendingVerificationController {
     private PendingVerificationRequests $pendingVerificationRequests;
@@ -48,7 +52,13 @@ class PendingVerificationController {
             $this->pendingVerificationRequests->update($pendingVerification);
         }
 
-        error_log("Token generated for $email: $token"); // TODO : replace by sending the token via email to the user
+        // Mail
+        try {
+            $this->sendVerificationEmail($email, $token);
+        } catch (Exception $e) {
+            error_log("Error sending the verification email: " . $e->getMessage());
+            throw new RuntimeException("Erreur lors de l'envoi de l'email de vérification. Veuillez réessayer plus tard.");
+        }
     }
 
     /**
@@ -105,6 +115,28 @@ class PendingVerificationController {
             $this->pendingVerificationRequests->updateToken($pendingVerification);
         }
 
-        error_log("Token generated for $email: $token"); // TODO : replace by sending the token via email to the user
+        try {
+            $this->sendVerificationEmail($email, $token);
+        } catch (Exception $e) {
+            error_log("Error sending the verification email: " . $e->getMessage());
+            throw new RuntimeException("Erreur lors de l'envoi de l'email de vérification. Veuillez réessayer plus tard.");
+        }
+}
+
+    private function sendVerificationEmail(string $to, string $token): void {
+        $mailer = new Mailer();
+        $code = $token;
+        ob_start();
+        require __DIR__ . "/../mailer/emailTemplate.php";
+        $body = ob_get_clean();
+
+        $mailer->send(
+            to: $to,
+            subject: translate('Vérification du compte'),
+            body: $body,
+            altBody: (translate('Bonjour') . ', ' . $to . ' ' . translate('Voici votre code de vérification :') . $code . ' ' . translate('Ce code vous permettra de vérifier votre adresse email.') . ' ' . 'https://heig-progserv.mikaeljuillet.ch/account/validation.php' . ' ' . translate('Merci de ne pas répondre à cet email.'))
+        );
+
+        error_log("Token generated for $email: $token");
     }
 }

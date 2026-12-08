@@ -1,0 +1,7 @@
+host = "mailpit"
+port = 1025
+authentication = false
+username = "username"
+password = "password"
+from_email = "no-reply@mailpit.localhost"
+from_name = "Mailpit Local SMTP"

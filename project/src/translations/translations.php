@@ -133,6 +133,14 @@ return [
 
         //Registration
         'Nombre de participants' => 'Number of participants',
-        'Aucun participant pour cet évènement.' => 'No participants for this event.'
+        'Aucun participant pour cet évènement.' => 'No participants for this event.',
+
+        // Mail 
+        'Ce code vous permettra de vérifier votre adresse email.' => 'This code will allow you to verify your email address.',
+        'Bonjour' => 'Hello',
+        'Voici votre code de vérification :' => 'Here is your verification code:',
+        'Merci de ne pas répondre à cet email.' => 'Please do not reply to this email.',
+        'Vérification du compte' => 'Account Verification',
+        'Erreur lors de l\'envoi de l\'email de vérification. Veuillez réessayer plus tard.' => 'Error occurred while sending the verification email. Please try again later.'
     ],
 ];
