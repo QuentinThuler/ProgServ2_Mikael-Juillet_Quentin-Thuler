@@ -27,7 +27,7 @@ class PendingVerificationController {
         $token = generateToken(6);
         $encryptedToken = encriptToken($token);
 
-        if ($payload['password']) {
+        if (isset($payload['password']) && $payload['password'] !== '') {
             $payload['password'] = password_hash($payload['password'], PASSWORD_DEFAULT);
         }
 

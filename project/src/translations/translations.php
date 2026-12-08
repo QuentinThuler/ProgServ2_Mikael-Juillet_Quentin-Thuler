@@ -87,6 +87,10 @@ return [
         'Créer un participant' => 'Create a participant',
         'Participants' => 'Participants',
         'Participer' => 'Get Involved',
-        'Aucun participant pour le moment.' => 'No participants yet.'
+        'Aucun participant pour le moment.' => 'No participants yet.',
+
+        //Registration
+        'Nombre de participants' => 'Number of participants',
+        'Aucun participant pour cet évènement.' => 'No participants for this event.'
     ],
 ];

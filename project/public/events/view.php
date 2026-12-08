@@ -3,8 +3,15 @@ require_once __DIR__ . '/../../src/init.php';
 
 use App\event\EventRequests;
 use App\event\EventController;
+use App\participant\ParticipantRequests;
+use App\pendingVerifications\PendingVerificationController;
+use App\pendingVerifications\PendingVerificationRequests;
+use App\registration\RegistrationController;
+use App\registration\RegistrationRequests;
+
 use function App\services\escape;
 use function App\services\translate;
+use function App\services\verifyCsrfToken;
 
 // TODO : missing try catch, can be cleaned and translated
 
@@ -20,6 +27,8 @@ if (!$eventId) {
 
 $eventRequests = new EventRequests($pdo);
 $eventController = new EventController($eventRequests);
+$registrationRequests = new RegistrationRequests($pdo);
+$registrationController = new RegistrationController($registrationRequests, $eventRequests, new ParticipantRequests($pdo));
 
 $event = $eventController->show($eventId);
 
@@ -32,8 +41,62 @@ $pageTitle = $event->getTitle();
 $imagePath = $event->getImagePath();
 $hasValidImage = $imagePath !== null && str_starts_with($imagePath, '/uploads/events/');
 
-if (!$isAdmin) {
-    // TODO implement things to get specificly for Admin section.
+if ($isAdmin) {
+    $participants = $registrationController->index($eventId);
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    try {
+        $pendingVerificationRequest = new PendingVerificationRequests($pdo);
+        $pendingVerificationController = new PendingVerificationController($pendingVerificationRequest);
+
+        verifyCsrfToken();
+
+        if (isset($_SESSION['user_id'])) {
+            $registrationController->create(
+                $_SESSION['email'],
+                $event->getId() ?? null,
+                $_GET['utm_source'] ?? null,
+                $_GET['utm_medium'] ?? null,
+                $_GET['utm_campaign'] ?? null
+            );
+        }else {
+            $payload = [
+                'event_id' => $event->getId() ?? null,
+                'utm_source' => $_GET['utm_source'] ?? null,
+                'utm_medium' => $_GET['utm_medium'] ?? null,
+                'utm_campaign' => $_GET['utm_campaign'] ?? null
+            ];
+
+            $pendingVerificationController->create(
+                email: $_POST['email'] ?? '',
+                purpose: 'event_registration',
+                payload: $payload
+            );
+        }
+
+        $payload = [
+            'event_id' => $event->getId() ?? null,
+            'utm_source' => $_GET['utm_source'] ?? null,
+            'utm_medium' => $_GET['utm_medium'] ?? null,
+            'utm_campaign' => $_GET['utm_campaign'] ?? null
+        ];
+
+        $pendingVerificationController->create(
+            email: $_POST['email'] ?? '',
+            purpose: 'event_registration',
+            payload: $payload
+        );
+
+        header('Location: /account/validation.php');
+        exit;
+    } catch (InvalidArgumentException | RuntimeException $e) {
+        $errors[] = $e->getMessage();
+    } catch (Throwable $e) {
+        error_log($e->getMessage());
+        $errors[] = 'Une erreur interne est survenue. Veuillez réessayer.';
+    }
 }
 
 ?>
@@ -77,8 +140,51 @@ if (!$isAdmin) {
             <?php endif; ?>
 
             <?php if ($isAdmin): ?>
-                <!-- TODO implement things to show when admin -->
-            <?php endif; ?>
+                <section class="event-participants">
+                    <h2><?= escape(translate('Participants')) ?></h2>
+                    <?php if (!empty($participants)): ?>
+                        <p><?= escape(translate('Nombre de participants')) ?> : <?= count($participants) ?></p>
+
+                        <ul>
+                            <?php foreach ($participants as $participant): ?>
+                                <li><?= escape($participant->getEmail()) ?></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    <?php else: ?>
+                        <p><?= escape(translate('Aucun participant pour cet évènement.')) ?></p>
+                    <?php endif; ?>
+                <?php endif; ?>
+
+                <div>
+                    <h3><?= escape(translate('S\'inscrire')) ?></h3>
+                    <form method="POST">
+
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            value="<?= escape($_SESSION['csrf_token'] ?? '') ?>">
+
+                        <div>
+                            <?php if (isset($_SESSION['email'])): ?>
+                                <input
+                                    type="hidden"
+                                    name="email"
+                                    value="<?= escape($_SESSION['email']) ?>">
+                            <?php else: ?>
+                                <label for="email"><?= escape(translate('Adresse e-mail')) ?></label>
+                                <input
+                                    placeholder="<?= escape(translate('Votre adresse email')) ?>"
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    value="<?= escape($_POST['email'] ?? '') ?>"
+                                    required>
+                            <?php endif; ?>
+                        </div>
+                        <button type="submit"><?= escape(translate('Continuer')) ?></button>
+                    </form>
+                </div>
+
         </article>
     </main>
 
