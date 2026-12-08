@@ -6,34 +6,56 @@ use App\event\EventRequests;
 use App\participant\Participant;
 use App\participant\ParticipantRequests;
 use App\pendingVerifications\IVerificationHandler;
+use InvalidArgumentException;
+
+use function App\services\normalizeEmail;
+use function App\services\normalizePositiveInt;
+use function App\services\normalizeString;
 
 class RegistrationController implements IVerificationHandler {
-
     private RegistrationRequests $registrationRequests;
     private EventRequests $eventRequests;
     private ParticipantRequests $participantRequests;
 
-    public function __construct(RegistrationRequests $registrationRequests, EventRequests $eventRequests, ParticipantRequests $participantRequests) {
+    public function __construct(
+    RegistrationRequests $registrationRequests, 
+    EventRequests $eventRequests, 
+    ParticipantRequests $participantRequests
+    ) {
         $this->registrationRequests = $registrationRequests;
         $this->eventRequests = $eventRequests;
         $this->participantRequests = $participantRequests;
     }
 
-    public function create(string $email, int $eventId, ?string $utmSource, ?string $utmMedium, ?string $utmCampaign): void {
-
-        $email = trim($email);
-        $eventId = filter_var($eventId, FILTER_VALIDATE_INT, [
-            'options' => ['min_range' => 1]
-        ]);
-        $utmSource = $utmSource ? trim($utmSource) : null;
-        $utmMedium = $utmMedium ? trim($utmMedium) : null;
-        $utmCampaign = $utmCampaign ? trim($utmCampaign) : null;
+    /**
+     * Create a new registration for a participant to an event.
+     * @param string $email The email of the participant
+     * @param int $eventId The ID of the event
+     * @param string|null $utmSource The UTM source (optional)
+     * @param string|null $utmMedium The UTM medium (optional)
+     * @param string|null $utmCampaign The UTM campaign (optional)
+     * @return void
+     * @throws InvalidArgumentException
+     */
+    public function create(
+        string $email,
+        int $eventId,
+        ?string $utmSource = null,
+        ?string $utmMedium = null,
+        ?string $utmCampaign = null
+    ) : void {
+        //normalize values
+        $email = normalizeEmail($email);
+        $eventId = normalizePositiveInt($eventId);
+        $utmSource = normalizeString($$utmSource);
+        $utmMedium = normalizeString($utmMedium);
+        $utmCampaign = normalizeString($utmCampaign);
 
         $participant = $this->getParticipant($email);
         $event = $this->eventRequests->getEventById($eventId);
 
         if (!$participant || !$event) {
-            throw new \Exception("Invalid participant or event.");
+            throw new InvalidArgumentException("Participant ou événement non valide.");
         }
 
         $registration = $this->registrationRequests->getByEventAndParticipant($event->getId(), $participant->getId());
@@ -50,12 +72,18 @@ class RegistrationController implements IVerificationHandler {
                     utm_campaign: $utmCampaign
                 )
             );
-        } else {
-            throw new \Exception("Participant is already registered for this event.");
         }
     }
 
+    /**
+     * Handle the registration process for a participant to an event.
+     * @param string $email The email of the participant
+     * @param array $payload The payload containing event ID and optional UTM parameters
+     * @return void
+     * @throws InvalidArgumentException
+     */
     public function handle(string $email, array $payload): void {
+        $email = normalizeEmail($email);
         $participant = $this->participantRequests->getByEmail($email);
 
         if (!$participant) {
@@ -75,16 +103,16 @@ class RegistrationController implements IVerificationHandler {
      * Show all participants for a specific event.
      *
      * @param int $eventId
-     * @return array
+     * @return array Participants registered for the event
+     * @throws InvalidArgumentException
+
      */
     public function index(int $eventId): array {
-        $eventId = filter_var($eventId, FILTER_VALIDATE_INT, [
-            'options' => ['min_range' => 1]
-        ]);
+        $eventId = normalizePositiveInt($eventId);
         $event = $this->eventRequests->getEventById($eventId);
 
         if (!$event) {
-            throw new \Exception("Invalid participant or event.");
+            throw new InvalidArgumentException("Participant ou événement non valide.");
         }
 
         return $this->registrationRequests->getAllParticipantsForEvent($eventId);
@@ -94,19 +122,27 @@ class RegistrationController implements IVerificationHandler {
      * Show all events for a specific participant.
      *
      * @param string $email
-     * @return array
+     * @return array Events the participant is registered for
+     * @throws InvalidArgumentException
      */
     public function show(string $email): array {
-        $email = trim($email);
+        $email = normalizeEmail($email);
         $participant = $this->getParticipant($email);
 
         if (!$participant) {
-            throw new \Exception("Invalid participant or event.");
+            throw new InvalidArgumentException("Participant ou événement non valide.");
         }
 
         return $this->registrationRequests->getAllEventsForParticipant($participant->getId());
     }
+    
+    // PRIVATE METHODS
 
+    /**
+     * Get a participant by their email.
+     * @param string $email The email of the participant
+     * @return Participant The participant object
+     */
     private function getParticipant(string $email): Participant {
         return $this->participantRequests->getByEmail($email);
     }

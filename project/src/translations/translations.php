@@ -32,6 +32,11 @@ return [
         // Errors 
         'Le formulaire contient des erreurs' => 'The form contains errors',
         'Une erreur interne est survenue. Veuillez réessayer.' => 'An internal error has occurred. Please try again.',
+        'Adresse e-mail non valide.' => 'Invalid email address.',
+        'La chaîne dépasse la longueur maximale autorisée.' => 'The chain exceeds the maximum allowed length.',
+        'Nombre entier invalide.' => 'Invalid integer.',
+        'Participant ou événement non valide.' => 'Invalid participant or event.',
+        
 
         // Events pages
         'Évènements à venir' => 'Upcoming events',
