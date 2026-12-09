@@ -141,7 +141,7 @@ class RegistrationRequests {
             $data['image'],
             (int) $data['created_by']
         );
-        $event->setEventAllValues((int) $data['id'], new DateTime($data['created_at']));
+        $event->setEventAllValues((int) $data['id'], new DateTime($data['creation_date']));
         return $event;
     }
 

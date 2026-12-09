@@ -94,7 +94,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <p><?= escape($user->getEmail()) ?></p>
                 </div>
 
-                <button><?= escape(translate('Modification du profil')) ?></button>
+                <a href="/user/update.php"><?= escape(translate('Modification du profil')) ?></a>
 
 
                 <?php if ($user->getDescription()): ?>
