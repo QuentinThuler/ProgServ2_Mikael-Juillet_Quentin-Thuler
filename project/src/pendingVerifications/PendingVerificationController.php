@@ -137,6 +137,6 @@ class PendingVerificationController {
             altBody: (translate('Bonjour') . ', ' . $to . ' ' . translate('Voici votre code de vérification :') . $code . ' ' . translate('Ce code vous permettra de vérifier votre adresse email.') . ' ' . 'https://heig-progserv.mikaeljuillet.ch/account/validation.php' . ' ' . translate('Merci de ne pas répondre à cet email.'))
         );
 
-        error_log("Token generated for $email: $token");
+        error_log("Token generated for $to: $token");
     }
 }
