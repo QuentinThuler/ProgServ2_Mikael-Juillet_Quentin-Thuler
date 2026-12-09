@@ -20,9 +20,10 @@ $pageTitle = "Accueil";
 <?php require_once __DIR__ . '/../components/head.php' ?>
 
 <body id="top">
-    <main>
-        <?php require_once __DIR__ . '/../components/header.php' ?>
 
+    <?php require_once __DIR__ . '/../components/header.php' ?>
+
+    <main>
         <h1><?= escape(translate('L\'association')) ?></h1>
 
         <p><?= escape(translate('Cette association, basée à Yverdon-les-Bains, vise à faire la promotion de la photographie auprès de jeunes étudiants.')) ?></p>

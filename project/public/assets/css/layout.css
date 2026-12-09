@@ -1,0 +1,12 @@
+body {
+	margin: 8px;
+}
+
+.container {
+	width: min(100% - 2rem, 75rem);
+	margin-inline: auto;
+}
+
+main {
+	margin-block: 2rem;
+}
