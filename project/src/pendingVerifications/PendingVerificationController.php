@@ -2,12 +2,18 @@
 
 namespace App\pendingVerifications;
 
+use App\mailer\Mailer;
 use DateTime;
+use Exception;
 use InvalidArgumentException;
+use RuntimeException;
 
 use function App\services\compareToken;
 use function App\services\encriptToken;
 use function App\services\generateToken;
+use function App\services\normalizeEmail;
+use function App\services\normalizeString;
+use function App\services\translate;
 
 class PendingVerificationController {
     private PendingVerificationRequests $pendingVerificationRequests;
@@ -16,18 +22,24 @@ class PendingVerificationController {
         $this->pendingVerificationRequests = $pendingVerificationRequests;
     }
 
+    /**
+     * Create a new pending verification in the database
+     * @param string $email The email of the user requesting verification
+     * @param string $purpose The purpose of the verification
+     * @param array $payload The data to be verified
+     * @return void
+     * @throws InvalidArgumentException
+     */
     public function create(string $email, string $purpose, array $payload): void {
 
-        $email = trim($email);
-
-        $this->validateEmail($email);
+        $email = normalizeEmail($email);
 
         $_SESSION['email_temp'] = $email;
 
         $token = generateToken(6);
         $encryptedToken = encriptToken($token);
 
-        if ($payload['password']) {
+        if (isset($payload['password']) && $payload['password'] !== '') {
             $payload['password'] = password_hash($payload['password'], PASSWORD_DEFAULT);
         }
 
@@ -40,20 +52,25 @@ class PendingVerificationController {
             $this->pendingVerificationRequests->update($pendingVerification);
         }
 
-        error_log("Token generated for $email: $token"); // TODO : replace by sending the token via email to the user
-
+        // Mail
+        try {
+            $this->sendVerificationEmail($email, $token);
+        } catch (Exception $e) {
+            error_log("Error sending the verification email: " . $e->getMessage());
+            throw new RuntimeException("Erreur lors de l'envoi de l'email de vérification. Veuillez réessayer plus tard.");
+        }
     }
 
+    /**
+     * Validate a pending verification
+     * @param string $email The email of the user requesting verification
+     * @param string $token The token to validate
+     * @return void
+     * @throws InvalidArgumentException
+     */
     public function validate(string $email, string $token): void {
-        $email = trim($email);
-        $token = trim($token);
-
-        $this->validateEmail($email);
-
-        // Validate the token length
-        if (strlen($token) !== 6) {
-            throw new InvalidArgumentException('Le code de vérification est invalide.');
-        }
+        $token = normalizeString($token, maxLength: 6, fieldName: 'Le token');
+        $email = normalizeEmail($email);
 
         $existingPendingVerification = $this->pendingVerificationRequests->getByEmail($email);
 
@@ -75,10 +92,14 @@ class PendingVerificationController {
         unset($_SESSION["email_temp"]);
     }
 
+    /**
+     * Revalidate a pending verification
+     * @param string $email The email of the user requesting revalidation
+     * @return void
+     * @throws InvalidArgumentException
+     */
     public function revalidate(string $email): void {
-        $email = trim($email);
-
-        $this->validateEmail($email);
+        $email = normalizeEmail($email);
 
         $_SESSION['email_temp'] = $email;
 
@@ -89,21 +110,33 @@ class PendingVerificationController {
         $existingPendingVerification = $this->pendingVerificationRequests->getByEmail($email);
 
         if (!$existingPendingVerification) {
-            throw new InvalidArgumentException("Aucune demande en cours à cette adresse.");
+            throw new InvalidArgumentException('Aucune demande de vérification en attente trouvée pour cet e-mail.');
         } else {
             $this->pendingVerificationRequests->updateToken($pendingVerification);
         }
 
-        error_log("Token generated for $email: $token"); // TODO : replace by sending the token via email to the user
-    }
-
-
-
-    // PRIVATE METHODS
-
-    private function validateEmail(string $email): void {
-        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            throw new InvalidArgumentException('Adresse e-mail invalide.');
+        try {
+            $this->sendVerificationEmail($email, $token);
+        } catch (Exception $e) {
+            error_log("Error sending the verification email: " . $e->getMessage());
+            throw new RuntimeException("Erreur lors de l'envoi de l'email de vérification. Veuillez réessayer plus tard.");
         }
+}
+
+    private function sendVerificationEmail(string $to, string $token): void {
+        $mailer = new Mailer();
+        $code = $token;
+        ob_start();
+        require __DIR__ . "/../mailer/emailTemplate.php";
+        $body = ob_get_clean();
+
+        $mailer->send(
+            to: $to,
+            subject: translate('Vérification du compte'),
+            body: $body,
+            altBody: (translate('Bonjour') . ', ' . $to . ' ' . translate('Voici votre code de vérification :') . $code . ' ' . translate('Ce code vous permettra de vérifier votre adresse email.') . ' ' . 'https://heig-progserv.mikaeljuillet.ch/account/validation.php' . ' ' . translate('Merci de ne pas répondre à cet email.'))
+        );
+
+        error_log("Token generated for $to: $token");
     }
 }

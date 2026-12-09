@@ -6,10 +6,9 @@ use function App\services\escape;
 use function App\services\translate;
 
 /* 
-* Allow to validate a connection (email_temp session only)
+* Allow to log_out a connection (user connected only)
 */
 
-$errors = [];
 $pageTitle = escape(translate('Déconnexion'));
 
 if (!$isConnected) {

@@ -23,7 +23,7 @@ try {
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         verifyCsrfToken();
 
-        $userController->connect($_POST['email'] ?? null, $_POST['password'] ?? null);
+        $userController->connect($_POST['email'] ?? '', $_POST['password'] ?? '');
 
         header('Location: /index.php');
         exit;
@@ -31,7 +31,7 @@ try {
 } catch (InvalidArgumentException | RuntimeException $e) {
     $errors[] = $e->getMessage();
 } catch (Throwable $e) {
-    error_log($e->getMessage());
+    error_log('Event registration error: ' . $e->getMessage());
     $errors[] = 'Une erreur interne est survenue. Veuillez réessayer.';
 }
 ?>
