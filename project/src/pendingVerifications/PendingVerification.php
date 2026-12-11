@@ -3,7 +3,6 @@
 namespace App\pendingVerifications;
 
 use DateTime;
-use JsonSerializable;
 
 class PendingVerification {
     private ?int $id;

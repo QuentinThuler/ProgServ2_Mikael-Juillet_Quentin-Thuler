@@ -6,8 +6,13 @@ use App\participant\Participant;
 use App\participant\ParticipantRequests;
 use App\pendingVerifications\IVerificationHandler;
 use App\role\RoleRequests;
+use ImageDirectory;
 use InvalidArgumentException;
 use RuntimeException;
+
+use function App\services\normalizeEmail;
+use function App\services\normalizePositiveInt;
+use function App\services\normalizeString;
 
 class UserController implements IVerificationHandler {
     private UserRequests $userRequests;
@@ -57,14 +62,15 @@ class UserController implements IVerificationHandler {
         ?string $linkedin = null,
         ?string $phone = null
     ): void {
-        $email = trim($email);
-        $name = trim($name);
+        $email = normalizeEmail($email);
+        $name = normalizeString($name, maxLength: 100, fieldName: 'Le nom');
+        $description = normalizeString($description, maxLength: 500, fieldName: 'La description');
+        $image = normalizeString($image);
+        $linkedin = normalizeString($linkedin, maxLength: 255, fieldName: 'Le profil LinkedIn');
+        $phone = normalizeString($phone, maxLength: 20, fieldName: 'Le numéro de téléphone');
+        $password = normalizeString($password);
 
-        $this->userValidation([
-            'email' => $email,
-            'name' => $name,
-            'password' => $password
-        ]);
+        $this->userValidation($name, $password);
 
         // Get the participant by email
         $participant = $this->participantRequests->getByEmail($email);
@@ -111,16 +117,43 @@ class UserController implements IVerificationHandler {
      * @return void
      */
     public function update(User $user): void {
-        $this->userValidation([
-            'email' => $user->getParticipant()->getEmail(),
-            'name' => $user->getName(),
-            'password' => $user->getPassword()
-        ]);
 
-        $existingUser = $this->userRequests->getById($user->getId());
+        $id = normalizePositiveInt($user->getId());
+        $email = normalizeEmail($user->getParticipant()->getEmail());
+        $name = normalizeString($user->getName(), maxLength: 100, fieldName: 'Le nom');
+        $description = normalizeString($user->getDescription(), maxLength: 500, fieldName: 'La description');
+        $image = normalizeString($user->getImage());
+        $linkedin = normalizeString($user->getLinkedIn(), maxLength: 255, fieldName: 'Le profil LinkedIn');
+        $phone = normalizeString($user->getPhone(), maxLength: 20, fieldName: 'Le numéro de téléphone');
+        $password = normalizeString($user->getPassword());
+
+        $this->userValidation($name, $password);
+
+        imageChecker($user->getImageFile());
+        $imageUpload = (defined('IMAGE_UPLOAD_ENABLED') && IMAGE_UPLOAD_ENABLED) ? $user->getImageFile() : null;
+
+        $existingUser = $this->userRequests->getById($id);
         if ($existingUser === null) {
             throw new RuntimeException('Utilisateur introuvable.');
         }
+
+        $imagePath = saveImage($imageUpload, ImageDirectory::USERS);
+        $user->setImage($imagePath);
+
+        if ($image !== null && $image !== '') {
+            deleteImage($image);
+        }
+
+        new User(
+            $existingUser->getParticipant(),
+            $name,
+            $password,
+            $existingUser->getRole(), 
+            $description,
+            $imagePath,
+            $linkedin,
+            $phone
+        );
 
         $this->userRequests->update($user);
     }
@@ -142,13 +175,10 @@ class UserController implements IVerificationHandler {
     }
 
     public function connect(string $email, string $password) {
-        $email = trim($email);
-        $password = trim($password);
+        $email = normalizeEmail($email);
+        $password = normalizeString($password);
 
-        $this->userValidationPasswordEmail([
-            'email' => $email,
-            'password' => $password
-        ]);
+        $this->userValidation($email, $password);
 
         // Get the participant by email
         $participant = $this->participantRequests->getByEmail($email);
@@ -172,7 +202,7 @@ class UserController implements IVerificationHandler {
             exit;
         }
 
-        throw new InvalidArgumentException('La connection a échouée, veuillez vérifier votre mot de passe ou email.');
+        throw new InvalidArgumentException('La connexion a échoué, veuillez vérifier votre mot de passe ou email.');
     }
 
     /**
@@ -196,28 +226,13 @@ class UserController implements IVerificationHandler {
 
     // PRIVATE METHODS
 
-    private function userValidation(array $data): void {
-        if (!isset($data['email']) || !filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
-            throw new InvalidArgumentException('Adresse e-mail invalide.');
-        }
+    private function userValidation(string $name, string $password): void {
 
-        if (!isset($data['name']) || trim($data['name']) === '') {
+        if (trim($name) === '') {
             throw new InvalidArgumentException('Le nom est obligatoire.');
         }
 
-        if (!isset($data['password']) || strlen($data['password']) < 8) {
-            throw new InvalidArgumentException(
-                'Le mot de passe doit contenir au moins 8 caractères.'
-            );
-        }
-    }
-
-    private function userValidationPasswordEmail(array $data): void {
-        if (!isset($data['email']) || !filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
-            throw new InvalidArgumentException('Adresse e-mail invalide.');
-        }
-
-        if (!isset($data['password']) || strlen($data['password']) < 8) {
+        if ($password === ''|| strlen($password) < 8) {
             throw new InvalidArgumentException(
                 'Le mot de passe doit contenir au moins 8 caractères.'
             );

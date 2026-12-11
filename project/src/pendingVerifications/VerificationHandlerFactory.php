@@ -3,6 +3,7 @@
 namespace App\pendingVerifications;
 
 use App\db\Database;
+use App\event\EventRequests;
 use App\participant\ParticipantRequests;
 use App\registration\RegistrationController;
 use App\registration\RegistrationRequests;
@@ -20,7 +21,9 @@ class VerificationHandlerFactory {
         switch ($purpose) {
             case 'event_registration':
                 return new RegistrationController(
-                    new RegistrationRequests($pdo)
+                    new RegistrationRequests($pdo), 
+                    new EventRequests($pdo),
+                    new ParticipantRequests($pdo)
                 );
             case 'account_creation':
                 return new UserController(
@@ -29,7 +32,8 @@ class VerificationHandlerFactory {
                     new RoleRequests($pdo)
                 );
             default:
-                throw new RuntimeException("Unknown purpose: $purpose");
+                error_log('Unknown purpose: ' . $purpose);
+                throw new RuntimeException("Unknown purpose: ");
         }
     }
 }
