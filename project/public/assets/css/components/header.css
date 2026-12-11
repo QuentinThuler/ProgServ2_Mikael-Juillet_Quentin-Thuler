@@ -1,0 +1,79 @@
+header {
+	border-bottom: 1px solid #ccc;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding-inline: 1rem;
+}
+
+header > * {
+	margin: 2rem;
+}
+
+header .nav {
+	display: flex;
+	align-items: center;
+	gap: 2rem;
+}
+
+/* If your links are inside a <ul> inside .nav */
+header .nav ul {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+header a {
+	text-decoration: none;
+	color: black;
+	white-space: nowrap;
+}
+
+header .btn-pill {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.4rem;
+	padding: 0.7rem 1.3rem;
+	border-radius: 9999px;
+	font-weight: 600;
+	font-size: 0.9rem;
+	line-height: 1.2;
+	text-decoration: none;
+	white-space: nowrap;
+	transition:
+		background-color 0.2s ease,
+		color 0.2s ease,
+		transform 0.15s ease,
+		box-shadow 0.2s ease;
+}
+
+header .btn-pill--login {
+	background-color: var(--color-primary);
+	color: var(--color-surface);
+	box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
+}
+
+header .btn-pill--login:hover {
+	background-color: var(--color-primary-hover);
+	box-shadow: 0 4px 10px rgba(22, 163, 74, 0.32);
+}
+
+header .btn-pill--signup {
+	background-color: #fee2e2;
+	color: #b91c1c;
+	border: 1px solid #fecaca;
+}
+
+header .btn-pill--signup:hover {
+	background-color: #fecaca;
+	color: #991b1b;
+}
+
+header .btn-pill:active {
+	transform: translateY(0);
+}

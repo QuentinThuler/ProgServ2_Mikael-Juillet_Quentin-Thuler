@@ -16,7 +16,8 @@ $enUrl = '?' . http_build_query(array_merge($_GET, ['lang' => 'en']));
 ?>
 
 <header>
-    <nav aria-label="Principale">
+    <img src="/assets/images/logo/Green-Heart-Logo.svg" alt="Gatherly Heart Logo">
+    <nav aria-label="Principale" class="nav">
         <a href="/index.php"><?= escape(translate('Accueil')) ?></a>
 
         <?php if ($isConnected): ?>
@@ -24,8 +25,8 @@ $enUrl = '?' . http_build_query(array_merge($_GET, ['lang' => 'en']));
             <a href="/user/show.php"><?= escape(translate('Détails du profil')) ?></a>
             <a href="/account/logout.php"><?= escape(translate('Déconnexion')) ?> </a>
         <?php else: ?>
-            <a href="/account/login.php"><?= escape(translate('Se connecter')) ?></a>
-            <a href="/account/signup.php"><?= escape(translate('S\'inscrire')) ?></a>
+            <a href="/account/login.php" class="btn-pill btn-pill--login"><?= escape(translate('Se connecter')) ?></a>
+            <a href="/account/signup.php" class="btn-pill btn-pill--signup"><?= escape(translate('S\'inscrire')) ?></a>
         <?php endif; ?>
 
         <nav class="lang-switcher" aria-label="Language">
