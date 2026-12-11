@@ -49,7 +49,7 @@ try {
 <body>
     <?php require_once __DIR__ . '/../../components/header.php' ?>
     <main>
-        <img src="/images/logo/big-gratherly.svg" alt="Logo de Gratherly avec une illustration de personnes qui se font un câlin.">
+        <img src="/images/logo/Gatherly-Logo.svg" alt="Logo de Gratherly avec une illustration de personnes qui se font un câlin.">
 
         <h1> <?= escape(translate('Créez votre compte')) ?></h1>
         <p class="">

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 370.931 89.403">
+  <defs>
+    <style>
+      .cls-1{fill:url(#Dégradé_sans_nom_308)}
+      .cls-2{fill:url(#Dégradé_sans_nom_308-2)}
+      .cls-3{fill:url(#Dégradé_sans_nom_308-3)}
+      .cls-4{fill:url(#Dégradé_sans_nom_308-4)}
+      .cls-5{fill:url(#Dégradé_sans_nom_308-5)}
+      .cls-6{fill:url(#Dégradé_sans_nom_308-6)}
+      .cls-7{fill:url(#Dégradé_sans_nom_308-7)}
+      .cls-8{fill:url(#Dégradé_sans_nom_308-8)}
+    </style>
+    <linearGradient id="Dégradé_sans_nom_308" x1="0" y1="0.602" x2="53.81" y2="0.602" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#76c893"/>
+      <stop offset="0.5" stop-color="#1a759f"/>
+      <stop offset="1" stop-color="#1e6091"/>
+    </linearGradient>
+    <linearGradient id="Dégradé_sans_nom_308-2" x1="62.832" y1="18.352" x2="104.28" y2="18.352" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#76c893"/>
+      <stop offset="0.5" stop-color="#1a759f"/>
+      <stop offset="1" stop-color="#1e6091"/>
+    </linearGradient>
+    <linearGradient id="Dégradé_sans_nom_308-3" x1="111.907" y1="6.736" x2="145.455" y2="6.736" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#76c893"/>
+      <stop offset="0.5" stop-color="#1a759f"/>
+      <stop offset="1" stop-color="#1e6091"/>
+    </linearGradient>
+    <linearGradient id="Dégradé_sans_nom_308-4" x1="154.566" y1="-2" x2="199.454" y2="-2" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#76c893"/>
+      <stop offset="0.5" stop-color="#1a759f"/>
+      <stop offset="1" stop-color="#1e6091"/>
+    </linearGradient>
+    <linearGradient id="Dégradé_sans_nom_308-5" x1="209.216" y1="18.352" x2="254.94" y2="18.352" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#76c893"/>
+      <stop offset="0.5" stop-color="#1a759f"/>
+      <stop offset="1" stop-color="#1e6091"/>
+    </linearGradient>
+    <linearGradient id="Dégradé_sans_nom_308-6" x1="264.981" y1="18.352" x2="292.583" y2="18.352" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#76c893"/>
+      <stop offset="0.5" stop-color="#1a759f"/>
+      <stop offset="1" stop-color="#1e6091"/>
+    </linearGradient>
+    <linearGradient id="Dégradé_sans_nom_308-7" x1="301.694" y1="-2" x2="312.475" y2="-2" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#76c893"/>
+      <stop offset="0.5" stop-color="#1a759f"/>
+      <stop offset="1" stop-color="#1e6091"/>
+    </linearGradient>
+    <linearGradient id="Dégradé_sans_nom_308-8" x1="320.19" y1="19.466" x2="370.931" y2="19.466" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#76c893"/>
+      <stop offset="0.5" stop-color="#1a759f"/>
+      <stop offset="1" stop-color="#1e6091"/>
+    </linearGradient>
+  </defs>
+  <title>Asset 3</title>
+  <g id="Calque_1" data-name="Calque 1">
+    <g>
+      <g>
+        <path d="M36.895 71.65 L35.036 71.65 C14.405 71 0 58.363 0 37.174 C0 16.078 15.335 2.602 36.245 2.602 C42.565 2.602 48.883 3.716 53.438 6.041 L52.694 17.843 C48.791 16.078 43.028 14.777 37.174 14.777 C21.561 14.777 11.524 24.255 11.524 37.918 C11.524 51.392 20.167 60.315 34.2 61.149 C37.081 61.242 40.241 61.149 43.028 60.685 L43.028 40.611 L53.81 40.611 L53.81 69.235 C49.163 71.093 43.028 71.65 36.895 71.65 Z" class="cls-1"/>
+        <path d="M82.44 31.69 C76.492 31.69 70.917 33.362 66.92 35.313 L66.084 24.441 C70.359 22.117 76.492 20.352 83.556 20.352 C98.332 20.352 104.28 27.507 104.28 39.31 L104.28 70.629 L93.221 70.629 L93.221 63.66 C89.689 68.307 85.229 71.744 77.423 71.744 C69.058 71.744 62.832 67.283 62.832 59.014 C62.832 48.976 70.174 45.63 81.883 43.679 C86.344 42.935 89.038 42.285 91.176 41.261 C92.663 40.611 92.943 39.776 92.943 38.288 C92.943 34.385 89.782 31.69 82.44 31.69 Z M83.834 50.184 C77.515 51.392 74.169 52.972 74.169 57.897 C74.169 62.173 77.701 64.217 82.07 64.217 C87.645 64.217 91.548 60.685 93.221 56.689 L93.221 47.209 C91.362 48.326 87.924 49.44 83.834 50.184 Z" class="cls-2"/>
+        <path d="M120.178 31.968 L111.907 31.968 L111.907 21.466 L120.828 21.466 L122.129 8.736 L130.957 8.736 L130.957 21.466 L144.619 21.466 L144.619 31.968 L130.957 31.968 L130.957 53.623 C130.957 59.571 133.931 61.709 138.393 61.709 C140.902 61.709 142.853 61.336 144.619 60.778 L145.455 70.443 C143.225 71.28 139.786 71.744 136.533 71.744 C124.546 71.744 120.178 64.961 120.178 54.273 Z" class="cls-3"/>
+        <path d="M177.149 31.41 C169.25 31.41 165.347 36.894 165.347 45.351 L165.347 70.629 L154.566 70.629 L154.566 0 L165.16 0 L165.16 28.438 L165.44 28.438 C168.227 23.511 173.153 20.352 180.588 20.352 C193.506 20.352 199.454 28.995 199.454 40.89 L199.454 70.629 L188.673 70.629 L188.673 44.887 C188.673 37.081 185.327 31.41 177.149 31.41 Z" class="cls-4"/>
+        <path d="M237.097 71.744 C219.811 71.744 209.216 62.173 209.216 45.817 C209.216 31.226 218.416 20.352 232.822 20.352 C247.97 20.352 254.94 32.621 254.94 44.7 C254.94 46.468 254.847 48.419 254.661 49.72 L221.112 49.72 C222.413 57.803 228.732 62.637 238.769 62.637 C243.323 62.637 247.226 61.893 250.758 60.499 L251.687 69.235 C247.319 71 242.301 71.744 237.097 71.744 Z M220.648 42.655 L244.811 42.655 C244.252 36.057 239.884 30.76 232.915 30.76 C226.781 30.76 221.67 34.572 220.648 42.655 Z" class="cls-5"/>
+        <path d="M264.981 21.466 L275.575 21.466 L275.575 28.995 L275.855 28.995 C278.457 23.327 284.312 20.352 292.583 20.352 L291.932 32.805 C280.13 32.527 275.762 37.918 275.762 49.07 L275.762 70.629 L264.981 70.629 Z" class="cls-6"/>
+        <path d="M301.694 0 L312.475 0 L312.475 70.629 L301.694 70.629 Z" class="cls-7"/>
+        <path d="M324.837 88.286 L325.672 79.272 C327.253 79.736 328.739 80.109 330.878 80.109 C335.616 80.109 337.568 78.435 339.149 74.161 L340.356 71.093 L320.19 21.466 L333.293 21.466 L346.304 60.685 L358.664 21.466 L370.931 21.466 L350.672 73.604 C347.327 82.431 343.702 89.403 333.108 89.403 C329.577 89.403 326.881 88.936 324.837 88.286 Z" class="cls-8"/>
+      </g>
+    </g>
+  </g>
+</svg>

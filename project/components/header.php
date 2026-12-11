@@ -17,7 +17,7 @@ $enUrl = '?' . http_build_query(array_merge($_GET, ['lang' => 'en']));
 
 <header class="site-header">
     <a href="/index.php" class="site-logo">
-        <img src="/assets/images/logo/Green-Heart-Logo.svg" alt="Gatherly Heart Logo">
+        <img src="/assets/images/logo/Gatherly-Icon.svg" alt="Gatherly Heart Logo">
     </a>
 
     <button

@@ -18,6 +18,6 @@ require_once __DIR__ . '/../src/init.php';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= isset($pageTitle) ? escape(translate($pageTitle)) . ' - Gatherly' : 'Gatherly' ?></title>
     <link rel="stylesheet" href="/assets/css/main.css">
-    <link rel="icon" type="image/svg+xml" href="/assets/images/logo/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="/assets/images/logo/Gatherly-Icon.svg">
     <script src="/assets/js/burger-menu.js" defer></script>
 </head>

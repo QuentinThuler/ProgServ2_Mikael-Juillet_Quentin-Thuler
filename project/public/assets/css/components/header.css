@@ -1,5 +1,6 @@
 .site-header {
 	position: relative;
+	background-color: var(--color-components);
 	border-bottom: 1px solid #ccc;
 	display: flex;
 	align-items: center;
@@ -18,8 +19,15 @@
 	z-index: 1002;
 }
 
+.site-header .site-logo img {
+	height: 2rem;
+	width: auto;
+	display: block;
+}
+
 /* Burger button (hidden on desktop) */
 .burger-btn {
+	position: relative;
 	display: none;
 	flex-direction: column;
 	justify-content: center;
@@ -32,7 +40,7 @@
 	border: 1px solid transparent;
 	border-radius: 0.5rem;
 	cursor: pointer;
-	z-index: 1002;
+	z-index: 1004;
 	transition:
 		background-color 0.2s ease,
 		border-color 0.2s ease;
@@ -125,62 +133,6 @@
 	text-underline-offset: 4px;
 }
 
-/* Pill buttons */
-.site-header .btn-pill {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	gap: var(--space-2);
-	padding: var(--space-2) var(--space-4);
-	border-radius: 9999px;
-	font-family: var(--font-sans);
-	font-size: var(--text-sm);
-	font-weight: 600;
-	line-height: var(--leading-tight);
-	text-decoration: none;
-	white-space: nowrap;
-	transition:
-		background-color 0.2s ease,
-		border-color 0.2s ease,
-		color 0.2s ease,
-		box-shadow 0.2s ease,
-		transform 0.15s ease;
-}
-
-.site-header .btn-pill:focus-visible {
-	outline: var(--space-1) solid var(--color-focus);
-	outline-offset: var(--space-1);
-}
-
-.site-header .btn-pill--login {
-	background-color: var(--color-surface);
-	color: var(--color-primary);
-	border: 1px solid var(--color-primary);
-}
-
-.site-header .btn-pill--login:hover {
-	background-color: var(--color-primary-hover);
-	box-shadow: 0 2px 10px var(--color-primary);
-	color: var(--color-bg);
-}
-
-.site-header .btn-pill--signup {
-	background-color: var(--color-surface);
-	color: var(--color-accent-primary);
-	border: 1px solid var(--color-accent-secondary);
-}
-
-.site-header .btn-pill--signup:hover {
-	background-color: var(--color-accent-secondary);
-	color: var(--color-bg);
-	border-color: var(--color-accent-secondary);
-	box-shadow: 0 2px 10px var(--color-accent-secondary);
-}
-
-.site-header .btn-pill:active {
-	transform: translateY(0);
-}
-
 /* Mobile slide-down / drawer animation */
 @media (max-width: 768px) {
 	.burger-btn {
@@ -195,14 +147,14 @@
 		height: 100dvh;
 		margin: 0;
 		padding: 6rem 1.75rem 2rem;
-		background-color: var(--color-surface, #fff);
+		background-color: var(--color-components);
 		box-shadow: -8px 0 28px rgba(0, 0, 0, 0.12);
 		flex-direction: column;
 		align-items: stretch;
 		justify-content: flex-start;
 		gap: 1.25rem;
 		overflow-y: auto;
-		z-index: 1000;
+		z-index: 1003;
 
 		/* Closed state */
 		transform: translateX(100%);

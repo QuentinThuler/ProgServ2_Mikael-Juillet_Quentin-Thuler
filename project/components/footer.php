@@ -10,6 +10,11 @@ use function App\services\translate;
 
 ?>
 <footer>
+    <a href="/index.php" class="site-logo">
+        <img src="/assets/images/logo/Gatherly-Icon.svg" alt="Gatherly Heart Logo">
+        <img src="/assets/images/logo/Gatherly-Text.svg" alt="Gatherly Text Logo">
+    </a>
+
     <nav aria-label="Pied de page">
         <section class="explore">
             <h2><?= escape(translate('Explorer')) ?></h2>
@@ -30,8 +35,8 @@ use function App\services\translate;
                     <a href="/admin/index.php"><?= escape(translate('Espace administrateur')) ?></a>
                 <?php endif; ?>
             <?php else: ?>
-                <a href="/account/login.php"><?= escape(translate('Se connecter')) ?></a>
-                <a href="/account/signup.php"><?= escape(translate('S\'inscrire')) ?></a>
+                <a href="/account/login.php" class="btn-pill btn-pill--login"><?= escape(translate('Se connecter')) ?></a>
+                <a href="/account/signup.php" class="btn-pill btn-pill--signup"><?= escape(translate('S\'inscrire')) ?></a>
             <?php endif; ?>
         </section>
     </nav>

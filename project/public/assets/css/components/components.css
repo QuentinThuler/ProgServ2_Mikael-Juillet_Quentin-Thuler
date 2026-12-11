@@ -1,0 +1,55 @@
+/* Pill buttons */
+a.btn-pill {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-2);
+	padding: var(--space-2) var(--space-4);
+	border-radius: 9999px;
+	font-family: var(--font-sans);
+	font-size: var(--text-sm);
+	font-weight: 600;
+	line-height: var(--leading-tight);
+	text-decoration: none;
+	white-space: nowrap;
+	transition:
+		background-color 0.2s ease,
+		border-color 0.2s ease,
+		color 0.2s ease,
+		box-shadow 0.2s ease,
+		transform 0.15s ease;
+}
+
+a.btn-pill:focus-visible {
+	outline: var(--space-1) solid var(--color-focus);
+	outline-offset: var(--space-1);
+}
+
+a.btn-pill--login {
+	background-color: var(--color-surface);
+	color: var(--color-primary);
+	border: 1px solid var(--color-primary);
+}
+
+a.btn-pill--login:hover {
+	background-color: var(--color-primary-hover);
+	box-shadow: 0 2px 10px var(--color-primary);
+	color: var(--color-bg);
+}
+
+a.btn-pill--signup {
+	background-color: var(--color-surface);
+	color: var(--color-accent-primary);
+	border: 1px solid var(--color-accent-secondary);
+}
+
+a.btn-pill--signup:hover {
+	background-color: var(--color-accent-secondary);
+	color: var(--color-bg);
+	border-color: var(--color-accent-secondary);
+	box-shadow: 0 2px 10px var(--color-accent-secondary);
+}
+
+a.btn-pill:active {
+	transform: translateY(0);
+}

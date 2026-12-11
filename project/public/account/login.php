@@ -44,7 +44,7 @@ try {
 <body>
     <?php require_once __DIR__ . '/../../components/header.php' ?>
     <main>
-        <img src="/images/logo/big-gratherly.svg" alt="<?= escape(translate('Logo de Gratherly avec une illustration de personnes qui se font un câlin.')) ?>">
+        <img src="/images/logo/Gatherly-Logo.svg" alt="<?= escape(translate('Logo de Gratherly avec une illustration de personnes qui se font un câlin.')) ?>">
 
         <h1> <?= escape(translate('Se connecter')) ?></h1>
 
