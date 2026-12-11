@@ -10,7 +10,7 @@ use function App\services\verifyCsrfToken;
 
 /* 
 * Create a participant (Admin only)
-*/ 
+*/
 
 $pageTitle = 'Créer un participant';
 $errors = [];
@@ -51,9 +51,10 @@ try {
 <?php require_once __DIR__ . '/../../components/head.php' ?>
 
 <body>
-    <main>
-        <?php require_once __DIR__ . '/../../components/header.php' ?>
 
+    <?php require_once __DIR__ . '/../../components/header.php' ?>
+
+    <main>
         <h1><?= escape(translate('Participants')) ?></h1>
 
         <?php if (!empty($errors)): ?>

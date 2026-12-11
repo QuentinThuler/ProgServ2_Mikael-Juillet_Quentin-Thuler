@@ -42,9 +42,8 @@ try {
 <?php require_once __DIR__ . '/../../components/head.php' ?>
 
 <body>
+    <?php require_once __DIR__ . '/../../components/header.php' ?>
     <main>
-        <?php require_once __DIR__ . '/../../components/header.php' ?>
-
         <img src="/images/logo/big-gratherly.svg" alt="<?= escape(translate('Logo de Gratherly avec une illustration de personnes qui se font un câlin.')) ?>">
 
         <h1> <?= escape(translate('Se connecter')) ?></h1>

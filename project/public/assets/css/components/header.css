@@ -1,4 +1,5 @@
-header {
+.site-header {
+	position: relative;
 	border-bottom: 1px solid #ccc;
 	display: flex;
 	align-items: center;
@@ -7,73 +8,251 @@ header {
 	padding-inline: 1rem;
 }
 
-header > * {
+.site-header > * {
 	margin: 2rem;
 }
 
-header .nav {
+.site-logo {
+	display: inline-flex;
+	align-items: center;
+	z-index: 1002;
+}
+
+/* Burger button (hidden on desktop) */
+.burger-btn {
+	display: none;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	gap: 5px;
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0;
+	background: transparent;
+	border: 1px solid transparent;
+	border-radius: 0.5rem;
+	cursor: pointer;
+	z-index: 1002;
+	transition:
+		background-color 0.2s ease,
+		border-color 0.2s ease;
+}
+
+.burger-btn:hover {
+	background-color: rgba(0, 0, 0, 0.05);
+}
+
+.burger-btn:focus-visible {
+	outline: var(--space-1, 2px) solid var(--color-focus, currentColor);
+	outline-offset: var(--space-1, 2px);
+}
+
+.burger-line {
+	display: block;
+	width: 1.5rem;
+	height: 2px;
+	background-color: #000;
+	border-radius: 9999px;
+	transform-origin: center;
+	transition:
+		transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+		opacity 0.2s ease;
+}
+
+/* Animate burger into an 'X' when open */
+.site-header.is-menu-open .burger-line:nth-child(1) {
+	transform: translateY(7px) rotate(45deg);
+}
+
+.site-header.is-menu-open .burger-line:nth-child(2) {
+	opacity: 0;
+	transform: scaleX(0);
+}
+
+.site-header.is-menu-open .burger-line:nth-child(3) {
+	transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Backdrop */
+.nav-backdrop {
+	position: fixed;
+	inset: 0;
+	margin: 0;
+	background-color: rgba(0, 0, 0, 0.45);
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	z-index: 998;
+	transition:
+		opacity 0.3s ease,
+		visibility 0.3s ease;
+}
+
+.nav-backdrop.is-visible {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+}
+
+/* Desktop navigation */
+.site-header .nav {
 	display: flex;
 	align-items: center;
 	gap: 2rem;
 }
 
-/* If your links are inside a <ul> inside .nav */
-header .nav ul {
+.site-header .auth-actions {
 	display: flex;
 	align-items: center;
-	gap: 1rem;
-	list-style: none;
-	margin: 0;
-	padding: 0;
+	gap: 0.5rem;
 }
 
-header a {
+.site-header .lang-switcher {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.site-header a {
 	text-decoration: none;
-	color: black;
+	color: #000;
 	white-space: nowrap;
 }
 
-header .btn-pill {
+.site-header .lang-switcher a[aria-current="true"] {
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+/* Pill buttons */
+.site-header .btn-pill {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	gap: 0.4rem;
-	padding: 0.7rem 1.3rem;
+	gap: var(--space-2);
+	padding: var(--space-2) var(--space-4);
 	border-radius: 9999px;
+	font-family: var(--font-sans);
+	font-size: var(--text-sm);
 	font-weight: 600;
-	font-size: 0.9rem;
-	line-height: 1.2;
+	line-height: var(--leading-tight);
 	text-decoration: none;
 	white-space: nowrap;
 	transition:
 		background-color 0.2s ease,
+		border-color 0.2s ease,
 		color 0.2s ease,
-		transform 0.15s ease,
-		box-shadow 0.2s ease;
+		box-shadow 0.2s ease,
+		transform 0.15s ease;
 }
 
-header .btn-pill--login {
-	background-color: var(--color-primary);
-	color: var(--color-surface);
-	box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
+.site-header .btn-pill:focus-visible {
+	outline: var(--space-1) solid var(--color-focus);
+	outline-offset: var(--space-1);
 }
 
-header .btn-pill--login:hover {
+.site-header .btn-pill--login {
+	background-color: var(--color-surface);
+	color: var(--color-primary);
+	border: 1px solid var(--color-primary);
+}
+
+.site-header .btn-pill--login:hover {
 	background-color: var(--color-primary-hover);
-	box-shadow: 0 4px 10px rgba(22, 163, 74, 0.32);
+	box-shadow: 0 2px 10px var(--color-primary);
+	color: var(--color-bg);
 }
 
-header .btn-pill--signup {
-	background-color: #fee2e2;
-	color: #b91c1c;
-	border: 1px solid #fecaca;
+.site-header .btn-pill--signup {
+	background-color: var(--color-surface);
+	color: var(--color-accent-primary);
+	border: 1px solid var(--color-accent-secondary);
 }
 
-header .btn-pill--signup:hover {
-	background-color: #fecaca;
-	color: #991b1b;
+.site-header .btn-pill--signup:hover {
+	background-color: var(--color-accent-secondary);
+	color: var(--color-bg);
+	border-color: var(--color-accent-secondary);
+	box-shadow: 0 2px 10px var(--color-accent-secondary);
 }
 
-header .btn-pill:active {
+.site-header .btn-pill:active {
 	transform: translateY(0);
+}
+
+/* Mobile slide-down / drawer animation */
+@media (max-width: 768px) {
+	.burger-btn {
+		display: flex;
+	}
+
+	.site-header .nav {
+		position: fixed;
+		top: 0;
+		right: 0;
+		width: min(22rem, 85vw);
+		height: 100dvh;
+		margin: 0;
+		padding: 6rem 1.75rem 2rem;
+		background-color: var(--color-surface, #fff);
+		box-shadow: -8px 0 28px rgba(0, 0, 0, 0.12);
+		flex-direction: column;
+		align-items: stretch;
+		justify-content: flex-start;
+		gap: 1.25rem;
+		overflow-y: auto;
+		z-index: 1000;
+
+		/* Closed state */
+		transform: translateX(100%);
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+		transition:
+			transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+			opacity 0.25s ease,
+			visibility 0.35s ease;
+	}
+
+	/* Open state */
+	.site-header .nav.is-open {
+		transform: translateX(0);
+		opacity: 1;
+		visibility: visible;
+		pointer-events: auto;
+	}
+
+	.site-header .nav > a {
+		padding-block: 0.5rem;
+		border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+		font-size: 1.05rem;
+	}
+
+	.site-header .auth-actions {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0.75rem;
+		margin-top: 0.5rem;
+	}
+
+	.site-header .btn-pill {
+		width: 100%;
+	}
+
+	.site-header .lang-switcher {
+		margin-top: auto;
+		padding-top: 1rem;
+		border-top: 1px solid rgba(0, 0, 0, 0.08);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.burger-btn,
+	.burger-line,
+	.nav-backdrop,
+	.site-header .nav,
+	.site-header .btn-pill {
+		transition-duration: 0.01ms !important;
+	}
 }

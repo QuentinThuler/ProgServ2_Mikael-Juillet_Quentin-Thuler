@@ -19,4 +19,5 @@ require_once __DIR__ . '/../src/init.php';
     <title><?= isset($pageTitle) ? escape(translate($pageTitle)) . ' - Gatherly' : 'Gatherly' ?></title>
     <link rel="stylesheet" href="/assets/css/main.css">
     <link rel="icon" type="image/svg+xml" href="/assets/images/logo/favicon.svg">
+    <script src="/assets/js/burger-menu.js" defer></script>
 </head>

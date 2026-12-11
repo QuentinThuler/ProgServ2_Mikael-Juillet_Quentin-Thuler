@@ -30,9 +30,8 @@ try {
 <?php require_once __DIR__ . '/../../components/head.php' ?>
 
 <body>
+    <?php require_once __DIR__ . '/../../components/header.php' ?>
     <main>
-        <?php require_once __DIR__ . '/../../components/header.php' ?>
-
         <?php foreach ($errors as $error): ?>
             <p class="error">
                 <?= escape(translate($error)) ?>
