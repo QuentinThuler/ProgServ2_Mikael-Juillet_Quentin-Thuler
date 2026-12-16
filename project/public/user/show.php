@@ -61,8 +61,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <body>
 
+    <?php require_once __DIR__ . '/../../components/header.php'; ?>
+
     <main>
-        <?php require_once __DIR__ . '/../../components/header.php'; ?>
 
         <h1>Votre compte</h1>
 
