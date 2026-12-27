@@ -79,9 +79,37 @@ try {
 
     <?php require_once __DIR__ . '/../components/footer.php' ?>
     <dialog id="popup" aria-label="Popup">
-        <button type="button" class="link-popup__close" data-popup-close aria-label="Fermer">&times;</button>
-        <div class="link-popup__content" data-popup-content>
-            <h3>test</h3>
+        <button type="button" class="popup__close" data-popup-close aria-label="Fermer">&times;</button>
+        <div class="popup__content" data-popup-content>
+            <div>
+                <h3><?= escape(translate('S\'inscrire')) ?></h3>
+                <form method="POST">
+
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        value="<?= escape($_SESSION['csrf_token'] ?? '') ?>">
+
+                    <div>
+                        <?php if (isset($_SESSION['email'])): ?>
+                            <input
+                                type="hidden"
+                                name="email"
+                                value="<?= escape($_SESSION['email']) ?>">
+                        <?php else: ?>
+                            <label for="email"><?= escape(translate('Adresse e-mail')) ?></label>
+                            <input
+                                placeholder="<?= escape(translate('Votre adresse email')) ?>"
+                                type="email"
+                                id="email"
+                                name="email"
+                                value="<?= escape($_POST['email'] ?? '') ?>"
+                                required>
+                        <?php endif; ?>
+                    </div>
+                    <button type="submit"><?= escape(translate('Continuer')) ?></button>
+                </form>
+            </div>
         </div>
     </dialog>
 </body>

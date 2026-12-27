@@ -79,23 +79,23 @@ ul#events-list > li {
 
 /* QUICK EVENT REGISTER POP UP*/
 
-.link-popup {
-	width: min(26rem, 90vw);
-	height: min(24rem, 80vh);
+#popup {
+	width: min(20rem, 60vw);
+	height: min(18rem, 50vh);
 	margin: auto;
 	padding: 1.25rem;
-	border: 1px solid currentColor;
+	border: 1px solid var(--color-accent-secondary);
 	border-radius: 0.5rem;
 	overflow: auto;
 	box-sizing: border-box;
 }
 
-.link-popup::backdrop {
-	background: rgba(0, 0, 0, 0.25);
+#popup::backdrop {
+	background: rgba(0, 0, 0, 0.5);
 	backdrop-filter: blur(6px);
 }
 
-.link-popup__close {
+.popup__close {
 	position: sticky;
 	top: 0;
 	float: right;
@@ -106,6 +106,7 @@ ul#events-list > li {
 	cursor: pointer;
 }
 
-.link-popup__content {
+.popup__content {
 	clear: both;
+	height: 80%;
 }
