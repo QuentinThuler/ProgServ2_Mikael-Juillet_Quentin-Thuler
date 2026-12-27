@@ -59,6 +59,7 @@ try {
                                 <p><?= escape($event->getDateTime()->format('d.m.Y - H:i')) ?></p>
                                 <p><?= escape($event->getTagline()) ?></p>
                                 <a href="./events/view.php?id=<?= (int) $event->getId() ?>"><?= escape(translate('Détails de l\'évènement')) ?></a>
+                                <a href="" data-popup><?= escape(translate('S\'inscrire')) ?></a>
                             </article>
                         </li>
                     <?php endforeach; ?>
@@ -77,27 +78,12 @@ try {
     </main>
 
     <?php require_once __DIR__ . '/../components/footer.php' ?>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const loadMoreBtn = document.getElementById('load-more-btn');
-            const batchSize = 8;
-
-            if (loadMoreBtn) {
-                loadMoreBtn.addEventListener('click', () => {
-                    const hiddenItems = document.querySelectorAll('#events-list > li[hidden]');
-
-                    for (let i = 0; i < batchSize && i < hiddenItems.length; i++) {
-                        hiddenItems[i].removeAttribute('hidden');
-                    }
-
-                    if (document.querySelectorAll('#events-list > li[hidden]').length === 0) {
-                        loadMoreBtn.style.display = 'none';
-                    }
-                });
-            }
-        });
-    </script>
+    <dialog id="popup" aria-label="Popup">
+        <button type="button" class="link-popup__close" data-popup-close aria-label="Fermer">&times;</button>
+        <div class="link-popup__content" data-popup-content>
+            <h3>test</h3>
+        </div>
+    </dialog>
 </body>
 
 </html>

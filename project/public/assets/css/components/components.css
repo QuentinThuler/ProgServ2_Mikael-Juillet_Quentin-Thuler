@@ -1,4 +1,4 @@
-/* Pill buttons */
+/* PILL BUTTONS */
 a.btn-pill {
 	display: inline-flex;
 	align-items: center;
@@ -54,6 +54,8 @@ a.btn-pill:active {
 	transform: translateY(0);
 }
 
+/* EVENT CARDS */
+
 li {
 	margin-left: none;
 }
@@ -73,4 +75,37 @@ ul#events-list > li {
 	margin: 1rem;
 	padding: 1rem;
 	justify-content: center;
+}
+
+/* QUICK EVENT REGISTER POP UP*/
+
+.link-popup {
+	width: min(26rem, 90vw);
+	height: min(24rem, 80vh);
+	margin: auto;
+	padding: 1.25rem;
+	border: 1px solid currentColor;
+	border-radius: 0.5rem;
+	overflow: auto;
+	box-sizing: border-box;
+}
+
+.link-popup::backdrop {
+	background: rgba(0, 0, 0, 0.25);
+	backdrop-filter: blur(6px);
+}
+
+.link-popup__close {
+	position: sticky;
+	top: 0;
+	float: right;
+	background: none;
+	border: none;
+	font-size: 1.5rem;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.link-popup__content {
+	clear: both;
 }
