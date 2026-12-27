@@ -53,3 +53,24 @@ a.btn-pill--signup:hover {
 a.btn-pill:active {
 	transform: translateY(0);
 }
+
+li {
+	margin-left: none;
+}
+
+ul#events-list {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	justify-content: center;
+}
+
+ul#events-list > li {
+	width: 550px;
+	display: flex;
+	border: 1.5px solid var(--color-primary-hover);
+	border-radius: 8px;
+	margin: 1rem;
+	padding: 1rem;
+	justify-content: center;
+}

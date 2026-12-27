@@ -84,7 +84,6 @@
 	}
 
 	p,
-	ul,
 	ol,
 	dl,
 	blockquote,
@@ -94,9 +93,8 @@
 		margin-bottom: var(--space-4);
 	}
 
-	ul,
-	ol {
-		padding-left: var(--space-6);
+	ul {
+		padding-inline-start: 0px;
 	}
 
 	/* Links & media */

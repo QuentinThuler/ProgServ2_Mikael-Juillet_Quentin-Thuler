@@ -13,6 +13,9 @@ body {
 main {
 	flex: 1;
 	margin-block: 2rem;
+	justify-items: center;
+	justify-content: center;
+	text-align: center;
 }
 
 main > * + * {
